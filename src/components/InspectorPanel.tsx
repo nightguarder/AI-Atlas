@@ -5,11 +5,19 @@ import {
   ArrowUpRight,
   BookOpen,
   Code2,
+  FileText,
   FlaskConical,
   Info,
   X
 } from 'lucide-react';
-import { GitMilestone, SelectedEntity, SemanticNode } from '../types/ai';
+import { GitMilestone, SelectedEntity, SemanticNode, SourceKind, SourceReference } from '../types/ai';
+import { ConceptDiagram, MilestoneDiagram } from './ConceptDiagrams';
+
+const SOURCE_KIND_LABELS: Record<SourceKind, string> = {
+  paper: 'Původní článek',
+  study: 'Studie & přehled',
+  docs: 'Dokumentace & kurz'
+};
 
 interface InspectorPanelProps {
   selected: SelectedEntity | null;
@@ -364,6 +372,23 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             .filter((n): n is SemanticNode => Boolean(n))
         : [];
 
+    const normalizedSources: SourceReference[] = [
+      ...(item.sources ?? []),
+      ...(selected.kind === 'node' &&
+      selected.item.referenceUrl &&
+      !(item.sources ?? []).some((s) => s.url === selected.item.referenceUrl)
+        ? [
+            {
+              title: selected.item.referenceLabel ?? selected.item.referenceUrl,
+              authors: 'Google Developers',
+              year: 'Kurz',
+              kind: 'docs' as const,
+              url: selected.item.referenceUrl
+            }
+          ]
+        : [])
+    ];
+
     const showNlpDiagram =
       (selected.kind === 'node' &&
         (selected.item.id === 'transformer' || selected.item.id === 'llm')) ||
@@ -462,6 +487,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <SelfAttentionVisualizer />
             )}
 
+            {/* Paper-Inspired Concept & Milestone Diagrams */}
+            {selected.kind === 'node' ? (
+              <ConceptDiagram nodeId={selected.item.id} />
+            ) : (
+              <MilestoneDiagram commitId={selected.item.id} />
+            )}
+
             {/* NLP Architecture Diagram (DeepLearning.AI) */}
             {showNlpDiagram && (
               <div className="pt-5 border-t border-slate-800/80 space-y-2.5">
@@ -482,18 +514,39 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
             )}
 
-            {/* External Reference Link */}
-            {selected.kind === 'node' && selected.item.referenceUrl && (
-              <div className="pt-4 border-t border-slate-800/80">
-                <a
-                  href={selected.item.referenceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-300 hover:text-sky-200 underline underline-offset-4"
-                >
-                  <span>{selected.item.referenceLabel ?? selected.item.referenceUrl}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+            {/* Verified Academic Sources & Papers */}
+            {normalizedSources.length > 0 && (
+              <div className="pt-5 border-t border-slate-800/80 space-y-2.5">
+                <h2 className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                  Zdroje a původní studie
+                </h2>
+                <ul className="divide-y divide-slate-800/70">
+                  {normalizedSources.map((src) => (
+                    <li key={src.url} className="py-2.5 first:pt-1 last:pb-0">
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-start justify-between gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono tabular-nums text-slate-400">
+                            <span className="text-emerald-300">{src.year}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{src.authors}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-slate-300">{SOURCE_KIND_LABELS[src.kind]}</span>
+                          </div>
+                          <div className="text-sm font-medium text-sky-300 group-hover:text-sky-200 group-hover:underline underline-offset-4 leading-snug">
+                            {src.title}
+                          </div>
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-sky-300 shrink-0 mt-1 transition-colors" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

@@ -20,6 +20,22 @@
       "detail": "Místo tázání se 'Mohou stroje myslet?' navrhl Turing pragmatickou hru, která obchází složitou definici vědomí.",
       "mathContext": "Deterministická formalizace logických her a teorie algoritmů."
     },
+    "sources": [
+      {
+        "title": "Computing Machinery and Intelligence (Mind)",
+        "authors": "Alan M. Turing",
+        "year": "1950",
+        "kind": "paper",
+        "url": "https://userpages.umbc.edu/~rcampbel/Nouveau/Math/Turing/Turing-ComputingMachineryAndIntelligence.pdf"
+      },
+      {
+        "title": "Computing Machinery and Intelligence (JSTOR archiv)",
+        "authors": "Oxford University Press / Mind",
+        "year": "1950",
+        "kind": "study",
+        "url": "http://www.jstor.org/stable/2251299"
+      }
+    ],
     "relatedNodeIds": ["ai"]
   },
   {
@@ -43,6 +59,22 @@
       "detail": "Účastníci vytvořili první fungující programy schopné dokazovat matematické věty (Logic Theorist).",
       "mathContext": "Rychlý rozvoj formálních LISP struktur a symbolických reprezentací."
     },
+    "sources": [
+      {
+        "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+        "authors": "McCarthy, Minsky, Rochester & Shannon",
+        "year": "1955",
+        "kind": "paper",
+        "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.html"
+      },
+      {
+        "title": "Dartmouth Proposal (Stanford archiv PDF)",
+        "authors": "Stanford Computer Science",
+        "year": "1955",
+        "kind": "study",
+        "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
+      }
+    ],
     "relatedNodeIds": ["ai", "symbolic"]
   },
   {
@@ -66,6 +98,22 @@
       "detail": "Uživatelé věřili, že jim stroj skutečně rozumí, přestože šlo o jednoduchý skript bez jakéhokoliv sémantického modelu či paměti.",
       "mathContext": "Formální gramatiky implementované do stromových nahrazovacích pravidel."
     },
+    "sources": [
+      {
+        "title": "ELIZA—A Computer Program for the Study of Natural Language Communication Between Man and Machine",
+        "authors": "Joseph Weizenbaum (MIT, CACM)",
+        "year": "1966",
+        "kind": "paper",
+        "url": "https://doi.org/10.1145/365153.365168"
+      },
+      {
+        "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths (A*)",
+        "authors": "Hart, Nilsson & Raphael (SRI)",
+        "year": "1968",
+        "kind": "paper",
+        "url": "https://ieeexplore.ieee.org/document/4082128"
+      }
+    ],
     "relatedNodeIds": ["symbolic"]
   },
   {
@@ -89,6 +137,22 @@
       "detail": "Vyvinut na Carnegie Mellon University, dokázal navigovat ve stromu rozhodování mluvené řeči s přísně omezeným syntaktickým schématem.",
       "mathContext": "Prohledávání stavového grafu s využitím dynamického programování a redukovaných stavových cest."
     },
+    "sources": [
+      {
+        "title": "Review of the ARPA Speech Understanding Project",
+        "authors": "Dennis H. Klatt (JASA)",
+        "year": "1977",
+        "kind": "paper",
+        "url": "https://doi.org/10.1121/1.381666"
+      },
+      {
+        "title": "A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition",
+        "authors": "Lawrence R. Rabiner (IEEE)",
+        "year": "1989",
+        "kind": "study",
+        "url": "https://doi.org/10.1109/5.18626"
+      }
+    ],
     "relatedNodeIds": ["audio_ai"]
   },
   {
@@ -112,6 +176,22 @@
       "detail": "MYCIN dokázal lékaři zpětně vysvětlit, proč se ptá na konkrétní symptom a na základě kterých pravidel dospěl k doporučení.",
       "mathContext": "Empirická kombinace faktorů jistoty namísto plného bayesovského výpočtu."
     },
+    "sources": [
+      {
+        "title": "Computer-based consultations in clinical therapeutics: explanation and rule acquisition capabilities of the MYCIN system",
+        "authors": "Edward H. Shortliffe et al. (Stanford)",
+        "year": "1975",
+        "kind": "paper",
+        "url": "https://doi.org/10.1016/0010-4809(75)90009-9"
+      },
+      {
+        "title": "Computer-Based Medical Consultations: MYCIN (Stanford Study)",
+        "authors": "Edward H. Shortliffe",
+        "year": "1976",
+        "kind": "study",
+        "url": "https://www.researchgate.net/publication/238720842_Computer-based_medical_consultations_MYCIN"
+      }
+    ],
     "relatedNodeIds": ["symbolic"]
   },
   {
@@ -135,6 +215,22 @@
       "detail": "Kritika poukázala na propast mezi přehnanými sliby z 50. let a reálnými výsledky v překladu či robotice.",
       "mathContext": "Kombinatorická exploze exponenciálního růstu stavových prostorů O(b^d)."
     },
+    "sources": [
+      {
+        "title": "Artificial Intelligence: A General Survey (The Lighthill Report)",
+        "authors": "Sir James Lighthill (UK SRC)",
+        "year": "1973",
+        "kind": "paper",
+        "url": "http://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/contents.htm"
+      },
+      {
+        "title": "Perceptrons: An Introduction to Computational Geometry",
+        "authors": "Marvin Minsky & Seymour Papert (MIT Press)",
+        "year": "1969",
+        "kind": "study",
+        "url": "https://mitpress.mit.edu/9780262511292/perceptrons/"
+      }
+    ],
     "relatedNodeIds": ["symbolic"]
   },
   {
@@ -158,6 +254,22 @@
       "detail": "Ukázalo se, že skryté vrstvy se dokážou samy naučit užitečné vnitřní reprezentace dat bez ručního programování pravidel.",
       "mathContext": "Efektivní výpočet gradientu v orientovaném acyklickém grafu v lineárním čase vzhledem k počtu vah."
     },
+    "sources": [
+      {
+        "title": "Learning representations by back-propagating errors",
+        "authors": "Rumelhart, Hinton & Williams (Nature)",
+        "year": "1986",
+        "kind": "paper",
+        "url": "https://doi.org/10.1038/323533a0"
+      },
+      {
+        "title": "A Few Useful Things to Know about Machine Learning",
+        "authors": "Pedro Domingos (CACM)",
+        "year": "2012",
+        "kind": "study",
+        "url": "https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf"
+      }
+    ],
     "relatedNodeIds": ["ml", "dl"]
   },
   {
@@ -181,6 +293,22 @@
       "detail": "Díky pevnému teoretickému základu (VC dimenze) se stalo zlatým standardem před érou GPU deep learningu.",
       "mathContext": "Maximalizace geometrického odstupu 2 / ||w|| za splnění podmínek pro podpůrné vektory."
     },
+    "sources": [
+      {
+        "title": "Support-Vector Networks (Machine Learning)",
+        "authors": "Corinna Cortes & Vladimir Vapnik",
+        "year": "1995",
+        "kind": "paper",
+        "url": "https://doi.org/10.1023/A:1022627411411"
+      },
+      {
+        "title": "The Elements of Statistical Learning",
+        "authors": "Hastie, Tibshirani & Friedman (Stanford)",
+        "year": "2009",
+        "kind": "study",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      }
+    ],
     "relatedNodeIds": ["ml", "supervised"]
   },
   {
@@ -204,6 +332,22 @@
       "detail": "Rozhodující tah ve druhé partii ukázal strategickou hloubku dostupnou díky hardwarovým šachovým čipům.",
       "mathContext": "Evaluace až 200 milionů šachových pozic za sekundu do hloubky 12+ půltahů."
     },
+    "sources": [
+      {
+        "title": "Deep Blue (Artificial Intelligence Journal)",
+        "authors": "Campbell, Hoane & Hsu (IBM Research)",
+        "year": "2002",
+        "kind": "paper",
+        "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+      },
+      {
+        "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths (A*)",
+        "authors": "Hart, Nilsson & Raphael (SRI)",
+        "year": "1968",
+        "kind": "paper",
+        "url": "https://ieeexplore.ieee.org/document/4082128"
+      }
+    ],
     "relatedNodeIds": ["ai", "symbolic"]
   },
   {
@@ -227,6 +371,29 @@
       "detail": "Teprve zavedení hradel umožnilo rekurentním sítím udržet dlouhodobé syntaktické vazby v celých větách.",
       "mathContext": "Sigmoida a hyperbolický tangens řídící násobné toky informací v paměťové buňce c_t."
     },
+    "sources": [
+      {
+        "title": "Long Short-Term Memory (Neural Computation)",
+        "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+        "year": "1997",
+        "kind": "paper",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+      },
+      {
+        "title": "Learning Phrase Representations using RNN Encoder–Decoder (GRU)",
+        "authors": "Kyunghyun Cho et al.",
+        "year": "2014",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1406.1078"
+      },
+      {
+        "title": "Sequence to Sequence Learning with Neural Networks",
+        "authors": "Sutskever, Vinyals & Le (Google)",
+        "year": "2014",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1409.3215"
+      }
+    ],
     "relatedNodeIds": ["rnn"]
   },
   {
@@ -250,6 +417,22 @@
       "detail": "Hlas byl robotický, ale vysoce srozumitelný a zásadní pro zpřístupnění počítačů nevidomým uživatelům.",
       "mathContext": "Frekvenční interpolace a vyhlazování hranic mezi spojovanými audio segmenty."
     },
+    "sources": [
+      {
+        "title": "Microsoft Speech API (SAPI) Overview",
+        "authors": "Microsoft Learn",
+        "year": "1997",
+        "kind": "docs",
+        "url": "https://learn.microsoft.com/previous-versions/windows/desktop/ms720151(v=vs.85)"
+      },
+      {
+        "title": "A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition",
+        "authors": "Lawrence R. Rabiner (IEEE)",
+        "year": "1989",
+        "kind": "paper",
+        "url": "https://doi.org/10.1109/5.18626"
+      }
+    ],
     "relatedNodeIds": ["audio_ai"]
   },
   {
@@ -273,6 +456,29 @@
       "detail": "Přestože Bag-of-Words ztrácí slovosled a synonyma, dodnes slouží v lexikálním vyhledávání BM25 jako doplněk vektorového RAG.",
       "mathContext": "Vysokorozměrné řídké matice dimenze |V| ≈ 10^5 až 10^6."
     },
+    "sources": [
+      {
+        "title": "Term-Weighting Approaches in Automatic Text Retrieval (TF-IDF)",
+        "authors": "Gerard Salton & Chris Buckley",
+        "year": "1988",
+        "kind": "paper",
+        "url": "https://doi.org/10.1016/0306-4573(88)90021-0"
+      },
+      {
+        "title": "A Statistical Interpretation of Term Specificity and Its Application in Retrieval (IDF)",
+        "authors": "Karen Spärck Jones",
+        "year": "1972",
+        "kind": "paper",
+        "url": "https://doi.org/10.1108/eb026526"
+      },
+      {
+        "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+        "authors": "Stephen E. Robertson & Hugo Zaragoza",
+        "year": "2009",
+        "kind": "study",
+        "url": "https://doi.org/10.1561/1500000019"
+      }
+    ],
     "relatedNodeIds": ["word2vec", "ml"]
   },
   {
@@ -296,6 +502,22 @@
       "detail": "Siri přenesla technologie z akademických laboratoří do kapes milionů lidí a odstartovala éru chytrých asistentů.",
       "mathContext": "Hybridní DNN-HMM akustické modely běžící na serverové infrastruktuře."
     },
+    "sources": [
+      {
+        "title": "The CALO Meeting Assistant System (Předchůdce Siri)",
+        "authors": "SRI International",
+        "year": "2008",
+        "kind": "paper",
+        "url": "https://www.sri.com/wp-content/uploads/pdf/the_calo_meeting_assistant_system.pdf"
+      },
+      {
+        "title": "Deep Neural Networks for Acoustic Modeling in Speech Recognition",
+        "authors": "Geoffrey Hinton et al. (IEEE Signal Processing)",
+        "year": "2012",
+        "kind": "paper",
+        "url": "https://doi.org/10.1109/MSP.2012.2205597"
+      }
+    ],
     "relatedNodeIds": ["audio_ai", "rnn"]
   },
   {
@@ -319,6 +541,22 @@
       "detail": "AlexNet překonal klasické ručně navržené příznaky natolik přesvědčivě, že celý výzkum počítačového vidění přešel na neuronové sítě.",
       "mathContext": "8 vrstev, 60 milionů parametrů, paralelní trénink na dvou NVIDIA GTX 580 GPU."
     },
+    "sources": [
+      {
+        "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+        "authors": "Krizhevsky, Sutskever & Hinton (NeurIPS)",
+        "year": "2012",
+        "kind": "paper",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+      },
+      {
+        "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "authors": "Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov",
+        "year": "2014",
+        "kind": "paper",
+        "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+      }
+    ],
     "relatedNodeIds": ["dl", "cnn", "supervised"]
   },
   {
@@ -342,6 +580,22 @@
       "detail": "Poprvé se prakticky ukázalo, že sémantické vztahy lidského jazyka mají přirozenou lineární geometrii.",
       "mathContext": "Redukce řídkých one-hot matic na husté embeddingy dimenze d = 300."
     },
+    "sources": [
+      {
+        "title": "Efficient Estimation of Word Representations in Vector Space (Word2Vec)",
+        "authors": "Mikolov, Chen, Corrado & Dean (Google)",
+        "year": "2013",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1301.3781"
+      },
+      {
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)",
+        "authors": "Patrick Lewis et al. (Meta AI / UCL)",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2005.11401"
+      }
+    ],
     "relatedNodeIds": ["word2vec", "unsupervised"]
   },
   {
@@ -365,6 +619,22 @@
       "detail": "Latentní reprezentace VAE se dodnes používají uvnitř moderních difúzních a video modelů (Stable Diffusion, Flux, Veo).",
       "mathContext": "Optimalizace Jensenovy–Shannonovy divergence mezi reálnou a generovanou distribucí."
     },
+    "sources": [
+      {
+        "title": "Generative Adversarial Nets (GAN)",
+        "authors": "Ian J. Goodfellow et al.",
+        "year": "2014",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1406.2661"
+      },
+      {
+        "title": "Auto-Encoding Variational Bayes (VAE)",
+        "authors": "Diederik P. Kingma & Max Welling",
+        "year": "2013",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1312.6114"
+      }
+    ],
     "relatedNodeIds": ["gen_ai", "diffusion_vision", "unsupervised"]
   },
   {
@@ -388,6 +658,22 @@
       "detail": "Reziduální spojení se stala univerzálním stavebním prvkem i v pozdějších Transformerech.",
       "mathContext": "Identické mapování zaručuje tok gradientu hloubkou více než 100 vrstev."
     },
+    "sources": [
+      {
+        "title": "Deep Residual Learning for Image Recognition (ResNet)",
+        "authors": "He, Zhang, Ren & Sun (Microsoft Research)",
+        "year": "2015",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1512.03385"
+      },
+      {
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)",
+        "authors": "Alexey Dosovitskiy et al. (Google Research)",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2010.11929"
+      }
+    ],
     "relatedNodeIds": ["dl", "cnn"]
   },
   {
@@ -411,6 +697,22 @@
       "detail": "Umožnilo okamžitou detekci chodců, značek a vozidel pro robotiku a autonomní řízení.",
       "mathContext": "Jednofázová regrese bounding boxů přímo z konvoluční mapy příznaků."
     },
+    "sources": [
+      {
+        "title": "You Only Look Once: Unified, Real-Time Object Detection (YOLO)",
+        "authors": "Redmon, Divvala, Girshick & Farhadi",
+        "year": "2015",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1506.02640"
+      },
+      {
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)",
+        "authors": "Alexey Dosovitskiy et al.",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2010.11929"
+      }
+    ],
     "relatedNodeIds": ["cnn"]
   },
   {
@@ -434,6 +736,22 @@
       "detail": "Vítězství 4 : 1 dokázalo, že neuronové sítě zvládnou vyhodnotit i intuitivní strategické pozice.",
       "mathContext": "Kombinace MCTS s hlubokými neuronovými sítěmi trénovanými na Google TPU."
     },
+    "sources": [
+      {
+        "title": "Mastering the game of Go with deep neural networks and tree search (AlphaGo)",
+        "authors": "David Silver et al. (Google DeepMind, Nature)",
+        "year": "2016",
+        "kind": "paper",
+        "url": "https://doi.org/10.1038/nature16961"
+      },
+      {
+        "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)",
+        "authors": "David Silver et al. (DeepMind)",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1712.01815"
+      }
+    ],
     "relatedNodeIds": ["reinforcement", "ai"]
   },
   {
@@ -457,6 +775,22 @@
       "detail": "Strojový hlas poprvé přirozeně dýchal, kladl důraz a měnil melodii věty.",
       "mathContext": "Faktorizace sdružené pravděpodobnosti p(x) = Π p(x_t | x_1, ..., x_{t-1})."
     },
+    "sources": [
+      {
+        "title": "WaveNet: A Generative Model for Raw Audio",
+        "authors": "Aäron van den Oord et al. (Google DeepMind)",
+        "year": "2016",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1609.03499"
+      },
+      {
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)",
+        "authors": "Alec Radford et al. (OpenAI)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2212.04356"
+      }
+    ],
     "relatedNodeIds": ["audio_ai"]
   },
   {
@@ -480,6 +814,22 @@
       "detail": "Paralelizace odstranila sekvenční úzké hrdlo LSTM a odstartovala souběžný vývoj BERT, GPT i T5.",
       "mathContext": "Čtvercová složitost pozornosti O(n^2) vyvážená extrémní paralelizací maticového násobení."
     },
+    "sources": [
+      {
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al. (Google Brain / Research)",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "authors": "Tri Dao et al.",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2205.14135"
+      }
+    ],
     "relatedNodeIds": ["transformer"]
   },
   {
@@ -503,6 +853,22 @@
       "detail": "12vrstvý Transformer dekodér se 117M parametry trénovaný na BookCorpus položil základ celé řady GPT.",
       "mathContext": "Masked Self-Attention zaručující jednosměrný tok kontextu zleva doprava."
     },
+    "sources": [
+      {
+        "title": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+        "authors": "Alec Radford et al. (OpenAI)",
+        "year": "2018",
+        "kind": "paper",
+        "url": "https://openai.com/research/language-unsupervised"
+      },
+      {
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
     "relatedNodeIds": ["llm", "transformer"]
   },
   {
@@ -526,6 +892,22 @@
       "detail": "Zatímco Decoder-only modely excelují v generování textu, BERT a jeho nástupci zůstávají standardem pro rychlé klasifikátory a embeddingy.",
       "mathContext": "Obousměrný self-attention nad celým vstupním kontextem do 512 tokenů (BERT-Large: 340M parametrů)."
     },
+    "sources": [
+      {
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "authors": "Jacob Devlin et al. (Google AI Language)",
+        "year": "2018",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
     "relatedNodeIds": ["transformer", "word2vec"]
   },
   {
@@ -549,6 +931,22 @@
       "detail": "Ukázalo se, že latentní prostory hlubokých generativních sítí dokážou plynule interpolovat sémantické atributy obrazu.",
       "mathContext": "Progresivní růst rozlišení od 4×4 až po 1024×1024 pixelů."
     },
+    "sources": [
+      {
+        "title": "A Style-Based Generator Architecture for Generative Adversarial Networks (StyleGAN)",
+        "authors": "Tero Karras, Samuli Laine & Timo Aila (NVIDIA)",
+        "year": "2018",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1812.04948"
+      },
+      {
+        "title": "Generative Adversarial Nets (GAN)",
+        "authors": "Ian J. Goodfellow et al.",
+        "year": "2014",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1406.2661"
+      }
+    ],
     "relatedNodeIds": ["gen_ai", "diffusion_vision"]
   },
   {
@@ -572,6 +970,22 @@
       "detail": "Prokázal, že bezsupervised multi-task schopnosti vznikají přirozeně pouhým škálováním parametrů a dat.",
       "mathContext": "Pre-LayerNorm stabilizující trénink hlubších autoregresivních dekodérů."
     },
+    "sources": [
+      {
+        "title": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+        "authors": "Alec Radford, Jeffrey Wu, Rewon Child et al. (OpenAI)",
+        "year": "2019",
+        "kind": "paper",
+        "url": "https://cdn.openai.com/better-language/language_models_are_unsupervised_multitask_learners.pdf"
+      },
+      {
+        "title": "Scaling Laws for Neural Language Models",
+        "authors": "Jared Kaplan et al. (OpenAI)",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2001.08361"
+      }
+    ],
     "relatedNodeIds": ["llm"]
   },
   {
@@ -595,6 +1009,22 @@
       "detail": "DistilBERT udržel 97 % výkonu BERTu při o 60 % vyšší rychlosti, což otevřelo nasazení Transformerů i na CPU.",
       "mathContext": "Redukce počtu vrstev kodéru z 12 na 6 při zachování dimenze 768."
     },
+    "sources": [
+      {
+        "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+        "authors": "Yinhan Liu et al. (Meta AI / UW)",
+        "year": "2019",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1907.11692"
+      },
+      {
+        "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+        "authors": "Victor Sanh, Lysandre Debut, Julien Chaumond & Thomas Wolf (Hugging Face)",
+        "year": "2019",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1910.01108"
+      }
+    ],
     "relatedNodeIds": ["transformer", "word2vec"]
   },
   {
@@ -618,6 +1048,22 @@
       "detail": "Jediný model T5 dokázal řešit desítky různých jazykových úloh pouhou změnou textového prefixu na vstupu.",
       "mathContext": "Relativní poziční embeddingy a trénink na očištěném webovém korpusu C4 (750 GB)."
     },
+    "sources": [
+      {
+        "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)",
+        "authors": "Colin Raffel et al. (Google Research)",
+        "year": "2019",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1910.10683"
+      },
+      {
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
     "relatedNodeIds": ["transformer", "llm"]
   },
   {
@@ -641,6 +1087,29 @@
       "detail": "Započala éra velkých základových modelů (Foundation Models) a zákonů škálování (Scaling Laws).",
       "mathContext": "Kaplanovy mocninné zákony škálování ztráty vůči výpočtu, datům a parametrům."
     },
+    "sources": [
+      {
+        "title": "Language Models are Few-Shot Learners (GPT-3)",
+        "authors": "Tom B. Brown et al. (OpenAI)",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2005.14165"
+      },
+      {
+        "title": "Scaling Laws for Neural Language Models",
+        "authors": "Jared Kaplan et al. (OpenAI)",
+        "year": "2020",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2001.08361"
+      },
+      {
+        "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+        "authors": "Jordan Hoffmann et al. (DeepMind)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2203.15556"
+      }
+    ],
     "relatedNodeIds": ["llm"]
   },
   {
@@ -664,6 +1133,29 @@
       "detail": "Ukázal, že modely mohou mít obrovskou paměť znalostí při zlomkovém počtu aktivních FLOPs na token.",
       "mathContext": "Až 7× zrychlení pre-trainingu oproti stejně náročnému hustému modelu T5."
     },
+    "sources": [
+      {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "authors": "William Fedus, Barret Zoph & Noam Shazeer (Google Brain)",
+        "year": "2021",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2101.03961"
+      },
+      {
+        "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+        "authors": "Noam Shazeer et al.",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1701.06538"
+      },
+      {
+        "title": "Mixtral of Experts",
+        "authors": "Albert Q. Jiang et al. (Mistral AI)",
+        "year": "2024",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2401.04088"
+      }
+    ],
     "relatedNodeIds": ["transformer", "llm"]
   },
   {
@@ -687,6 +1179,22 @@
       "detail": "Flan-T5 se stal oblíbeným otevřeným benchmarkem pro efektivní lokální extrakci, sumarizaci a RAG.",
       "mathContext": "Vyvážené vzorkování úloh zabraňující zapomínání při instrukčním tréninku."
     },
+    "sources": [
+      {
+        "title": "Scaling Instruction-Finetuned Language Models (Flan-T5)",
+        "authors": "Hyung Won Chung et al. (Google Research)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2210.11416"
+      },
+      {
+        "title": "Exploring the Limits of Transfer Learning with T5",
+        "authors": "Colin Raffel et al.",
+        "year": "2019",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1910.10683"
+      }
+    ],
     "relatedNodeIds": ["transformer", "llm"]
   },
   {
@@ -710,6 +1218,22 @@
       "detail": "Díky otevřeným vahám se stal průmyslovým standardem pro lokální transkripci včetně Apple Silicon portů.",
       "mathContext": "Zpracování 30sekundových audio oken se sdíleným víceúlohovým dekodérem."
     },
+    "sources": [
+      {
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)",
+        "authors": "Alec Radford, Jong Wook Kim et al. (OpenAI)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2212.04356"
+      },
+      {
+        "title": "WaveNet: A Generative Model for Raw Audio",
+        "authors": "Aäron van den Oord et al. (DeepMind)",
+        "year": "2016",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1609.03499"
+      }
+    ],
     "relatedNodeIds": ["audio_ai", "transformer"]
   },
   {
@@ -733,6 +1257,29 @@
       "detail": "Rozhraní přirozeného jazyka zpřístupnilo generativní AI vývojářům, studentům i firmám po celém světě.",
       "mathContext": "Kullback–Leiblerova penalizace (KL divergence) bránící odchýlení od předtrénované distribuce."
     },
+    "sources": [
+      {
+        "title": "Training language models to follow instructions with human feedback (InstructGPT / RLHF)",
+        "authors": "Long Ouyang et al. (OpenAI)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2203.02155"
+      },
+      {
+        "title": "High-Resolution Image Synthesis with Latent Diffusion Models (Stable Diffusion)",
+        "authors": "Robin Rombach et al. (LMU / Stability AI)",
+        "year": "2021",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2112.10752"
+      },
+      {
+        "title": "Proximal Policy Optimization Algorithms (PPO)",
+        "authors": "John Schulman et al.",
+        "year": "2017",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/1707.06347"
+      }
+    ],
     "relatedNodeIds": ["llm", "reinforcement", "diffusion_vision"]
   },
   {
@@ -756,6 +1303,29 @@
       "detail": "Během měsíců vznikly tisíce kvantizovaných modelů v GGUF a následně v Apple MLX (safetensors) provozovaných v LM Studio, Ollamě a mlx-lm.",
       "mathContext": "Komprese vah ze 16 bitů na ~4,5 bitu na váhu s minimální ztrátou perplexity."
     },
+    "sources": [
+      {
+        "title": "LLaMA: Open and Efficient Foundation Language Models",
+        "authors": "Hugo Touvron et al. (Meta AI)",
+        "year": "2023",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2302.13971"
+      },
+      {
+        "title": "llama.cpp: LLM inference in C/C++ (GGUF)",
+        "authors": "Georgi Gerganov et al. (GitHub)",
+        "year": "2023",
+        "kind": "docs",
+        "url": "https://github.com/ggml-org/llama.cpp"
+      },
+      {
+        "title": "Apple MLX: Array Framework for Apple Silicon",
+        "authors": "Apple Machine Learning Research",
+        "year": "2023",
+        "kind": "docs",
+        "url": "https://ml-explore.github.io/mlx/"
+      }
+    ],
     "relatedNodeIds": ["open_weights", "llm"]
   },
   {
@@ -779,6 +1349,29 @@
       "detail": "Historicky oddělené větve (NLP, Řeč, Vize) se poprvé slily do jednotného end-to-end modelu.",
       "mathContext": "Společný attention mechanismus přes audio tokeny, obrazové patche a textové BPE tokeny."
     },
+    "sources": [
+      {
+        "title": "GPT-4o System Card",
+        "authors": "OpenAI",
+        "year": "2024",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2410.21276"
+      },
+      {
+        "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+        "authors": "Gemini Team (Google DeepMind)",
+        "year": "2024",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2403.05530"
+      },
+      {
+        "title": "GPT-4 Technical Report",
+        "authors": "OpenAI",
+        "year": "2023",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2303.08774"
+      }
+    ],
     "relatedNodeIds": ["multimodal_agents", "ai"]
   },
   {
@@ -802,6 +1395,22 @@
       "detail": "Odstartovalo nový závod v RL tréninku uvažování namísto pouhého zvětšování pre-training clusterů.",
       "mathContext": "Optimalizace sekvenčního uvažování pomocí odměn vázaných na ověřitelnou správnost výsledku."
     },
+    "sources": [
+      {
+        "title": "OpenAI o1 System Card",
+        "authors": "OpenAI",
+        "year": "2024",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2412.16720"
+      },
+      {
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "authors": "Jason Wei et al. (Google Research)",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2201.11903"
+      }
+    ],
     "relatedNodeIds": ["reasoning", "reinforcement"]
   },
   {
@@ -825,6 +1434,36 @@
       "detail": "Rozdíl mezi uzavřenými API a otevřenými váhami na Hugging Face se dramaticky zmenšil.",
       "mathContext": "Aktivní parametry A3B–A22B snižují paměťové přenosy na token při zachování vysoké kapacity znalostí."
     },
+    "sources": [
+      {
+        "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+        "authors": "DeepSeek-AI",
+        "year": "2025",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2501.12948"
+      },
+      {
+        "title": "Qwen3 Technical Report",
+        "authors": "Qwen Team (Alibaba)",
+        "year": "2025",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2505.09388"
+      },
+      {
+        "title": "Gemma 3 Technical Report",
+        "authors": "Gemma Team (Google DeepMind)",
+        "year": "2025",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2503.19786"
+      },
+      {
+        "title": "Introducing NVFP4 for Efficient and Accurate Low-Precision Inference",
+        "authors": "NVIDIA Developer Blog",
+        "year": "2025",
+        "kind": "docs",
+        "url": "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/"
+      }
+    ],
     "relatedNodeIds": ["reasoning", "open_weights", "llm"]
   },
   {
@@ -848,6 +1487,29 @@
       "detail": "Počítačové vidění přešlo od pouhého rozpoznávání objektů k predikci a simulaci fyzikálního světa.",
       "mathContext": "Spatio-temporal attention nad 3D časoprostorovými patch tokeny."
     },
+    "sources": [
+      {
+        "title": "Google DeepMind Veo — Video Generation Models",
+        "authors": "Google DeepMind",
+        "year": "2025",
+        "kind": "docs",
+        "url": "https://deepmind.google/models/veo/"
+      },
+      {
+        "title": "Scalable Diffusion Models with Transformers (DiT)",
+        "authors": "William Peebles & Saining Xie",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2212.09748"
+      },
+      {
+        "title": "Flow Matching for Generative Modeling",
+        "authors": "Yaron Lipman, Ricky T. Q. Chen et al.",
+        "year": "2022",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2210.02747"
+      }
+    ],
     "relatedNodeIds": ["diffusion_vision", "multimodal_agents"]
   },
   {
@@ -871,6 +1533,29 @@
       "detail": "Hodnocení pokroku se přesunulo ze statických testů znalostí k reálnému řešení složitých inženýrských úloh.",
       "mathContext": "Spojení inference-time uvažování, dlouhodobé paměti a deterministické verifikace nástroji."
     },
+    "sources": [
+      {
+        "title": "Introducing the Model Context Protocol (MCP)",
+        "authors": "Anthropic",
+        "year": "2024",
+        "kind": "docs",
+        "url": "https://www.anthropic.com/news/model-context-protocol"
+      },
+      {
+        "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+        "authors": "Gemini Team (Google DeepMind)",
+        "year": "2025",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2507.06261"
+      },
+      {
+        "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+        "authors": "Carlos E. Jimenez et al. (Princeton NLP)",
+        "year": "2023",
+        "kind": "paper",
+        "url": "https://arxiv.org/abs/2310.06770"
+      }
+    ],
     "relatedNodeIds": ["multimodal_agents", "ai"]
   }
 ]

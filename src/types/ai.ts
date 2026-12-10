@@ -4,6 +4,16 @@ export type EraId = 'roots' | '1970s' | '1980s' | '1990s' | '2000s' | '2010s' | 
 
 export type CommitEventType = 'commit' | 'branch' | 'merge' | 'winter';
 
+export type SourceKind = 'paper' | 'study' | 'docs';
+
+export interface SourceReference {
+  title: string;
+  authors: string;
+  year: string;
+  kind: SourceKind;
+  url: string;
+}
+
 export interface CaseStudy {
   title: string;
   summary: string;
@@ -24,6 +34,7 @@ export interface SemanticNode {
   example?: CaseStudy;
   referenceUrl?: string;
   referenceLabel?: string;
+  sources?: SourceReference[];
   relatedCommitIds: string[];
   children: SemanticNode[];
 }
@@ -44,6 +55,7 @@ export interface GitMilestone {
   principles: string;
   math: string;
   example?: CaseStudy;
+  sources?: SourceReference[];
   relatedNodeIds: string[];
 }
 

@@ -14,6 +14,29 @@
     "detail": "Deep Blue byl masivně paralelní systém navržený speciálně pro vyhledávání v šachovém stromu. Jeho inteligence spočívala v hardwarově akcelerovaném generování možných tahů, hlubokém prohledávání a komplexní statické ohodnocovací funkci vyvinuté s šachovými velmistry.",
     "mathContext": "Algoritmus Minimax doplněný o alfa–beta ořezávání větví. Výpočetní výkon umožňoval prohledat až 200 milionů pozic za sekundu."
   },
+  "sources": [
+    {
+      "title": "Computing Machinery and Intelligence",
+      "authors": "Alan M. Turing (Mind)",
+      "year": "1950",
+      "kind": "paper",
+      "url": "https://userpages.umbc.edu/~rcampbel/Nouveau/Math/Turing/Turing-ComputingMachineryAndIntelligence.pdf"
+    },
+    {
+      "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+      "authors": "McCarthy, Minsky, Rochester & Shannon",
+      "year": "1955",
+      "kind": "paper",
+      "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.html"
+    },
+    {
+      "title": "Deep Blue (Artificial Intelligence Journal)",
+      "authors": "Campbell, Hoane & Hsu (IBM)",
+      "year": "2002",
+      "kind": "paper",
+      "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+    }
+  ],
   "relatedCommitIds": ["turing", "dartmouth", "deepblue", "gpt4o", "agentic_2026"],
   "children": [
     {
@@ -32,6 +55,22 @@
         "detail": "MYCIN komunikoval s lékařem pomocí série otázek. Na základě přibližně 450 ručně definovaných diagnostických pravidel IF–THEN navrhl antibiotickou terapii a uměl zpětně zdůvodnit každý krok.",
         "mathContext": "Práce s neurčitými fakty pomocí empirických faktorů jistoty (Certainty Factors) v intervalu <-1, 1>."
       },
+      "sources": [
+        {
+          "title": "Computer-based consultations in clinical therapeutics: explanation and rule acquisition capabilities of the MYCIN system",
+          "authors": "Edward H. Shortliffe et al. (Stanford)",
+          "year": "1975",
+          "kind": "paper",
+          "url": "https://doi.org/10.1016/0010-4809(75)90009-9"
+        },
+        {
+          "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths (Algoritmus A*)",
+          "authors": "Hart, Nilsson & Raphael (SRI)",
+          "year": "1968",
+          "kind": "paper",
+          "url": "https://ieeexplore.ieee.org/document/4082128"
+        }
+      ],
       "relatedCommitIds": ["mycin", "ai_winter_1", "deepblue"],
       "children": []
     },
@@ -51,6 +90,29 @@
         "detail": "Zatímco hluboké neuronové sítě dominují textu a obrazu, na firemních tabulkách, financích a medicínských záznamech dosahují stromy (XGBoost, LightGBM, CatBoost) vyšší přesnosti za zlomek výpočetní ceny.",
         "mathContext": "Aditivní sekvenční skládání mělkých rozhodovacích stromů minimalizující regularizovanou ztrátu druhého řádu (Taylorova aproximace)."
       },
+      "sources": [
+        {
+          "title": "XGBoost: A Scalable Tree Boosting System",
+          "authors": "Tianqi Chen & Carlos Guestrin",
+          "year": "2016",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/1603.02754"
+        },
+        {
+          "title": "Random Forests (Machine Learning)",
+          "authors": "Leo Breiman",
+          "year": "2001",
+          "kind": "paper",
+          "url": "https://doi.org/10.1023/A:1010933404324"
+        },
+        {
+          "title": "A Few Useful Things to Know about Machine Learning (CACM)",
+          "authors": "Pedro Domingos",
+          "year": "2012",
+          "kind": "study",
+          "url": "https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf"
+        }
+      ],
       "relatedCommitIds": ["backprop", "svm", "sapi"],
       "children": [
         {
@@ -69,6 +131,29 @@
             "detail": "SVM hledá optimální rozhodovací nadrovinu maximalizující vzdálenost (margin) od nejbližších bodů obou tříd (podpůrných vektorů). Pro nelineární data využívá jádrové funkce.",
             "mathContext": "Kvadratický optimalizační problém řešený pomocí jádrových funkcí (např. RBF kernel) bez explicitní transformace souřadnic."
           },
+          "sources": [
+            {
+              "title": "Support-Vector Networks (Machine Learning)",
+              "authors": "Corinna Cortes & Vladimir Vapnik",
+              "year": "1995",
+              "kind": "paper",
+              "url": "https://doi.org/10.1023/A:1022627411411"
+            },
+            {
+              "title": "Random Forests (Machine Learning)",
+              "authors": "Leo Breiman",
+              "year": "2001",
+              "kind": "paper",
+              "url": "https://doi.org/10.1023/A:1010933404324"
+            },
+            {
+              "title": "The Elements of Statistical Learning",
+              "authors": "Hastie, Tibshirani & Friedman (Stanford)",
+              "year": "2009",
+              "kind": "study",
+              "url": "https://hastie.su.domains/ElemStatLearn/"
+            }
+          ],
           "relatedCommitIds": ["svm", "alexnet", "whisper"],
           "children": []
         },
@@ -88,6 +173,29 @@
             "detail": "K-Means iterativně přiřazuje body nejbližším centroidům a přepočítává jejich středy; moderní UMAP dokáže zachovat globální i lokální strukturu tisícidimenzionálních embeddingů.",
             "mathContext": "Minimalizace vnitroskupinového součtu čtverců vzdáleností (WCSS) v čase O(I * K * N * D)."
           },
+          "sources": [
+            {
+              "title": "Least Squares Quantization in PCM (Lloydův algoritmus K-Means)",
+              "authors": "Stuart P. Lloyd (IEEE Trans. Inf. Theory)",
+              "year": "1982",
+              "kind": "paper",
+              "url": "https://doi.org/10.1109/TIT.1982.1056489"
+            },
+            {
+              "title": "On Lines and Planes of Closest Fit to Systems of Points in Space (PCA)",
+              "authors": "Karl Pearson",
+              "year": "1901",
+              "kind": "paper",
+              "url": "https://doi.org/10.1080/14786440109462720"
+            },
+            {
+              "title": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+              "authors": "McInnes, Healy & Melville",
+              "year": "2018",
+              "kind": "paper",
+              "url": "https://arxiv.org/abs/1802.03426"
+            }
+          ],
           "relatedCommitIds": ["word2vec_hist", "gan_vae"],
           "children": []
         },
@@ -107,6 +215,29 @@
             "detail": "AlphaGo spojilo stromové prohledávání Monte Carlo s hlubokými sítěmi. AlphaZero poté dokázalo zvládnout tři různé hry od nuly bez jakýchkoli lidských partií.",
             "mathContext": "Kombinace MCTS s Policy a Value neuronovými sítěmi trénovanými přes self-play."
           },
+          "sources": [
+            {
+              "title": "Mastering the game of Go with deep neural networks and tree search (AlphaGo)",
+              "authors": "David Silver et al. (Google DeepMind, Nature)",
+              "year": "2016",
+              "kind": "paper",
+              "url": "https://doi.org/10.1038/nature16961"
+            },
+            {
+              "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)",
+              "authors": "David Silver et al. (DeepMind)",
+              "year": "2017",
+              "kind": "paper",
+              "url": "https://arxiv.org/abs/1712.01815"
+            },
+            {
+              "title": "Proximal Policy Optimization Algorithms (PPO)",
+              "authors": "John Schulman et al. (OpenAI)",
+              "year": "2017",
+              "kind": "paper",
+              "url": "https://arxiv.org/abs/1707.06347"
+            }
+          ],
           "relatedCommitIds": ["alphago_hist", "chatgpt_diffusion", "o1_reasoning", "deepseek_r1_open"],
           "children": []
         },
@@ -126,8 +257,29 @@
             "detail": "Při tréninku nejdříve klesá trénovací i validační chyba. Od určité epochy začne model memorovat šum trénovací sady – trénovací ztráta dál klesá, ale validační křivka se zlomí a začne stoupat. Právě v tomto bodě zlomu zasahuje Early Stopping.",
             "mathContext": "Regularizace penalizuje příliš velké váhy |w|, Dropout v každém kroku náhodně vypíná procento neuronů (např. p = 0.5 v AlexNet) a k-fold křížová validace odhaluje skutečnou generalizační chybu."
           },
-          "referenceUrl": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
-          "referenceLabel": "Google ML Crash Course: Overfitting",
+          "sources": [
+            {
+              "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting (JMLR)",
+              "authors": "Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov",
+              "year": "2014",
+              "kind": "paper",
+              "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+            },
+            {
+              "title": "Machine Learning Crash Course: Overfitting & Generalization",
+              "authors": "Google Developers",
+              "year": "2024",
+              "kind": "docs",
+              "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+            },
+            {
+              "title": "The Elements of Statistical Learning (Bias–Variance Tradeoff)",
+              "authors": "Hastie, Tibshirani & Friedman (Stanford)",
+              "year": "2009",
+              "kind": "study",
+              "url": "https://hastie.su.domains/ElemStatLearn/"
+            }
+          ],
           "relatedCommitIds": ["svm", "alexnet", "resnet"],
           "children": []
         },
@@ -147,6 +299,29 @@
             "detail": "Před ResNetem degradovala přesnost příliš hlubokých sítí kvůli mizejícímu gradientu. Reziduální bloky otevřely cestu k dnešním obřím Transformerům.",
             "mathContext": "H(x) = F(x) + x zajišťuje přímý tok gradientu napříč vrstvami při zpětné propagaci."
           },
+          "sources": [
+            {
+              "title": "Learning representations by back-propagating errors (Nature)",
+              "authors": "Rumelhart, Hinton & Williams",
+              "year": "1986",
+              "kind": "paper",
+              "url": "https://doi.org/10.1038/323533a0"
+            },
+            {
+              "title": "Deep Residual Learning for Image Recognition (ResNet)",
+              "authors": "He, Zhang, Ren & Sun (Microsoft Research)",
+              "year": "2015",
+              "kind": "paper",
+              "url": "https://arxiv.org/abs/1512.03385"
+            },
+            {
+              "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+              "authors": "Krizhevsky, Sutskever & Hinton (NeurIPS)",
+              "year": "2012",
+              "kind": "paper",
+              "url": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+            }
+          ],
           "relatedCommitIds": ["backprop", "alexnet", "resnet"],
           "children": [
             {
@@ -165,6 +340,29 @@
                 "detail": "YOLO sjednotilo lokalizaci a klasifikaci do jediné regresní sítě nad mřížkou S × S a umožnilo video analýzu rychlostí desítek FPS.",
                 "mathContext": "Multi-part Loss kombinující chybu souřadnic rámečku, confidence score a třídní pravděpodobnosti."
               },
+              "sources": [
+                {
+                  "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+                  "authors": "Krizhevsky, Sutskever & Hinton (NeurIPS)",
+                  "year": "2012",
+                  "kind": "paper",
+                  "url": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+                },
+                {
+                  "title": "You Only Look Once: Unified, Real-Time Object Detection (YOLO)",
+                  "authors": "Redmon, Divvala, Girshick & Farhadi",
+                  "year": "2015",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1506.02640"
+                },
+                {
+                  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)",
+                  "authors": "Alexey Dosovitskiy et al. (Google Research)",
+                  "year": "2020",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/2010.11929"
+                }
+              ],
               "relatedCommitIds": ["alexnet", "resnet", "yolo_hist"],
               "children": []
             },
@@ -184,6 +382,29 @@
                 "detail": "GNMT propojilo hluboké LSTM kodéry a dekodéry s raným mechanismem pozornosti, než je v roce 2017 plně nahradil Transformer.",
                 "mathContext": "Aditivní paměťová buňka c_t řízená sigmoidovými hradly zachovává dlouhodobý kontext."
               },
+              "sources": [
+                {
+                  "title": "Long Short-Term Memory (Neural Computation)",
+                  "authors": "Sepp Hochreiter & Jürgen Schmidhuber",
+                  "year": "1997",
+                  "kind": "paper",
+                  "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+                },
+                {
+                  "title": "Sequence to Sequence Learning with Neural Networks (Seq2Seq)",
+                  "authors": "Sutskever, Vinyals & Le (Google)",
+                  "year": "2014",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1409.3215"
+                },
+                {
+                  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+                  "authors": "Albert Gu & Tri Dao",
+                  "year": "2023",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/2312.00752"
+                }
+              ],
               "relatedCommitIds": ["lstm", "siri"],
               "children": []
             },
@@ -203,6 +424,22 @@
                 "detail": "Tomáš Mikolov ukázal, že sémantiku lze vyjádřit geometrií. Dnes embeddingy omezují halucinace LLM pomocí přesného vyhledávání faktů v reálném čase.",
                 "mathContext": "Optimalizace skalárního součinu vektorů v dimenzi d = 300 až 4096 a vyhledávání k-nejbližších sousedů (ANN)."
               },
+              "sources": [
+                {
+                  "title": "Efficient Estimation of Word Representations in Vector Space (Word2Vec)",
+                  "authors": "Mikolov, Chen, Corrado & Dean (Google)",
+                  "year": "2013",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1301.3781"
+                },
+                {
+                  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)",
+                  "authors": "Patrick Lewis et al. (Meta AI / UCL)",
+                  "year": "2020",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/2005.11401"
+                }
+              ],
               "relatedCommitIds": ["bow_2000", "word2vec_hist"],
               "children": []
             },
@@ -222,6 +459,29 @@
                 "detail": "Konvergence Transformerů a difúzních modelů umožnila řízenou syntézu obsahu na základě přirozeného jazyka.",
                 "mathContext": "ELBO vázaná optimalizace (VAE), Bayesovské odšumování a Cross-Entropy nad tokeny."
               },
+              "sources": [
+                {
+                  "title": "Generative Adversarial Nets (GAN)",
+                  "authors": "Ian J. Goodfellow et al.",
+                  "year": "2014",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1406.2661"
+                },
+                {
+                  "title": "Auto-Encoding Variational Bayes (VAE)",
+                  "authors": "Diederik P. Kingma & Max Welling",
+                  "year": "2013",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1312.6114"
+                },
+                {
+                  "title": "Attention Is All You Need (Transformer)",
+                  "authors": "Ashish Vaswani et al. (Google)",
+                  "year": "2017",
+                  "kind": "paper",
+                  "url": "https://arxiv.org/abs/1706.03762"
+                }
+              ],
               "relatedCommitIds": ["gan_vae", "stylegan_2018", "chatgpt_diffusion"],
               "children": [
                 {
@@ -240,6 +500,29 @@
                     "detail": "Přechod z konvolučních U-Netů na škálovatelné Diffusion Transformery (DiT) a Flow Matching přinesl věrnou fyziku světla, pohybu i typografie.",
                     "mathContext": "Predikce šumu nebo vektorového pole rychlosti (Velocity Prediction) v latentním prostoru VAE."
                   },
+                  "sources": [
+                    {
+                      "title": "Denoising Diffusion Probabilistic Models (DDPM)",
+                      "authors": "Jonathan Ho, Ajay Jain & Pieter Abbeel",
+                      "year": "2020",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/2006.11239"
+                    },
+                    {
+                      "title": "High-Resolution Image Synthesis with Latent Diffusion Models (Stable Diffusion)",
+                      "authors": "Robin Rombach et al.",
+                      "year": "2021",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/2112.10752"
+                    },
+                    {
+                      "title": "Scalable Diffusion Models with Transformers (DiT)",
+                      "authors": "William Peebles & Saining Xie",
+                      "year": "2022",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/2212.09748"
+                    }
+                  ],
                   "relatedCommitIds": ["gan_vae", "stylegan_2018", "chatgpt_diffusion", "veo_video"],
                   "children": []
                 },
@@ -259,6 +542,22 @@
                     "detail": "Whisper trénovaný na 680 000 hodinách audia nastavil otevřený standard pro desítky jazyků včetně češtiny; dnes běží i lokálně přes MLX.",
                     "mathContext": "80kanálový log-mel spektrogram nad 30s okny + víceúlohový Transformer dekodér."
                   },
+                  "sources": [
+                    {
+                      "title": "WaveNet: A Generative Model for Raw Audio",
+                      "authors": "Aäron van den Oord et al. (Google DeepMind)",
+                      "year": "2016",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/1609.03499"
+                    },
+                    {
+                      "title": "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)",
+                      "authors": "Alec Radford et al. (OpenAI)",
+                      "year": "2022",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/2212.04356"
+                    }
+                  ],
                   "relatedCommitIds": ["darpa_sur", "sapi", "siri", "wavenet", "whisper"],
                   "children": []
                 },
@@ -278,6 +577,29 @@
                     "detail": "Paralelní výpočet nad tisíci GPU odstranil úzké hrdlo LSTM. Optimalizace jako FlashAttention a KV-Cache umožnily kontextová okna přes milion tokenů.",
                     "mathContext": "Čtvercová složitost pozornosti O(n^2) výrazně zrychlená hardwarově uvědomělým dělením paměti SRAM (FlashAttention)."
                   },
+                  "sources": [
+                    {
+                      "title": "Attention Is All You Need",
+                      "authors": "Ashish Vaswani et al. (Google Brain / Research)",
+                      "year": "2017",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/1706.03762"
+                    },
+                    {
+                      "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+                      "authors": "Noam Shazeer et al. (Google Brain)",
+                      "year": "2017",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/1701.06538"
+                    },
+                    {
+                      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+                      "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra & Christopher Ré",
+                      "year": "2022",
+                      "kind": "paper",
+                      "url": "https://arxiv.org/abs/2205.14135"
+                    }
+                  ],
                   "relatedCommitIds": ["transformer_hist", "bert_2018", "roberta_distilbert_2019", "t5_2019", "switch_2021", "flan_t5_2022", "whisper"],
                   "children": [
                     {
@@ -296,6 +618,29 @@
                         "detail": "Škálování parametrů a dat doplněné o RLHF změnilo statistický generátor textu v univerzálního asistenta pro vývojáře i analytiky.",
                         "mathContext": "Decoder-only Transformer s RMSNorm, SwiGLU aktivací a KV-Cache pro rychlé generování token za tokenem."
                       },
+                      "sources": [
+                        {
+                          "title": "Language Models are Few-Shot Learners (GPT-3)",
+                          "authors": "Tom B. Brown et al. (OpenAI)",
+                          "year": "2020",
+                          "kind": "paper",
+                          "url": "https://arxiv.org/abs/2005.14165"
+                        },
+                        {
+                          "title": "Training language models to follow instructions with human feedback (InstructGPT / RLHF)",
+                          "authors": "Long Ouyang et al. (OpenAI)",
+                          "year": "2022",
+                          "kind": "paper",
+                          "url": "https://arxiv.org/abs/2203.02155"
+                        },
+                        {
+                          "title": "Training Compute-Optimal Large Language Models (Chinchilla Scaling Laws)",
+                          "authors": "Jordan Hoffmann et al. (DeepMind)",
+                          "year": "2022",
+                          "kind": "paper",
+                          "url": "https://arxiv.org/abs/2203.15556"
+                        }
+                      ],
                       "relatedCommitIds": ["gpt1_2018", "gpt2_2019", "gpt3_hist", "chatgpt_diffusion", "llama_llamacpp"],
                       "children": [
                         {
@@ -314,6 +659,29 @@
                             "detail": "Georgi Gerganov ukázal v llama.cpp, že LLM lze spouštět na běžném hardwaru; Apple MLX pak naplno využil sjednocenou paměť čipů M1–M5.",
                             "mathContext": "Snížení paměťové náročnosti ~4× (např. z ~60 GB v bf16 na ~16–18 GB ve 4-bitu) při zachování 95–99 % přesnosti (QAT / DWQ)."
                           },
+                          "sources": [
+                            {
+                              "title": "LLaMA: Open and Efficient Foundation Language Models",
+                              "authors": "Hugo Touvron et al. (Meta AI)",
+                              "year": "2023",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2302.13971"
+                            },
+                            {
+                              "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+                              "authors": "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman & Luke Zettlemoyer",
+                              "year": "2023",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2305.14314"
+                            },
+                            {
+                              "title": "Apple MLX Framework Documentation",
+                              "authors": "Apple Machine Learning Research (ml-explore)",
+                              "year": "2024",
+                              "kind": "docs",
+                              "url": "https://ml-explore.github.io/mlx/"
+                            }
+                          ],
                           "relatedCommitIds": ["llama_llamacpp", "deepseek_r1_open"],
                           "children": []
                         },
@@ -333,6 +701,29 @@
                             "detail": "Model o1 prorazil v matematických olympiádách; otevřený DeepSeek-R1 v lednu 2025 dokázal, že čisté RL naučí uvažování i bez obřího rozpočtu.",
                             "mathContext": "Optimalizace politiky bez oddělené critic sítě (GRPO) nad ověřitelnými úlohami z matematiky a unit testů."
                           },
+                          "sources": [
+                            {
+                              "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+                              "authors": "Jason Wei et al. (Google Research)",
+                              "year": "2022",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2201.11903"
+                            },
+                            {
+                              "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+                              "authors": "DeepSeek-AI",
+                              "year": "2025",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2501.12948"
+                            },
+                            {
+                              "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (GRPO)",
+                              "authors": "Zhihong Shao et al. (DeepSeek-AI)",
+                              "year": "2024",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2402.03300"
+                            }
+                          ],
                           "relatedCommitIds": ["o1_reasoning", "deepseek_r1_open"],
                           "children": []
                         },
@@ -352,6 +743,29 @@
                             "detail": "Standardizace protokolu MCP (Model Context Protocol) umožnila bezpečné napojení modelů na databáze, repozitáře a CI/CD automatizaci.",
                             "mathContext": "Spojení dlouhého kontextu (1M+ tokenů), inference-time uvažování a deterministické verifikace nástroji."
                           },
+                          "sources": [
+                            {
+                              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+                              "authors": "Shunyu Yao et al.",
+                              "year": "2022",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2210.03629"
+                            },
+                            {
+                              "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+                              "authors": "Gemini Team (Google DeepMind)",
+                              "year": "2025",
+                              "kind": "paper",
+                              "url": "https://arxiv.org/abs/2507.06261"
+                            },
+                            {
+                              "title": "Introducing the Model Context Protocol (MCP)",
+                              "authors": "Anthropic",
+                              "year": "2024",
+                              "kind": "docs",
+                              "url": "https://www.anthropic.com/news/model-context-protocol"
+                            }
+                          ],
                           "relatedCommitIds": ["gpt4o", "veo_video", "agentic_2026"],
                           "children": []
                         }

@@ -16,7 +16,8 @@ import {
   MLX_ABBREVIATION_GLOSSARY,
   MODEL_FORMAT_COMPARISON,
   decodeRepoNameTokens,
-  parseHuggingFaceMlxModel
+  parseHuggingFaceMlxModel,
+  summarizeDecodedRepo
 } from '../utils/mlxParser';
 
 interface MlxModelsPageProps {
@@ -28,9 +29,11 @@ const FAMILIES: ('All' | MlxFamily)[] = ['All', 'Qwen', 'Llama', 'DeepSeek', 'Ge
 
 const DECODER_PRESETS = [
   'mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit',
-  'mlx-community/gemma-3-27b-it-qat-4bit',
-  'mlx-community/Qwen3-8B-4bit-DWQ',
+  'mlx-community/medgemma-2-26B-A4B-it-MLX-3bit',
   'bartowski/Qwen3-30B-A3B-Q4_K_M-GGUF',
+  'unsloth/DeepSeek-R1-0528-Qwen3-8B-UD-Q4_K_XL',
+  'Qwen/Qwen3-32B-AWQ',
+  'google/gemma-3n-E4B-it',
   'nvidia/DeepSeek-R1-NVFP4'
 ];
 
@@ -43,6 +46,8 @@ interface HfApiModel {
   likes?: number;
   lastModified?: string;
   tags?: string[];
+  pipeline_tag?: string;
+  library_name?: string;
 }
 
 export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
@@ -61,7 +66,11 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
     'mlx-community/gemma-3-27b-it-qat-4bit'
   ]);
   const [decoderRepoId, setDecoderRepoId] = useState<string>(DECODER_PRESETS[0]);
-  const [selectedTokenIndex, setSelectedTokenIndex] = useState<number>(2);
+  const [selectedTokenIndex, setSelectedTokenIndex] = useState<number>(1);
+  const [hfLookupState, setHfLookupState] = useState<{
+    status: 'idle' | 'loading' | 'found' | 'not_found';
+    data?: HfApiModel;
+  }>({ status: 'idle' });
   const [showGlossary, setShowGlossary] = useState<boolean>(true);
   const [showFormats, setShowFormats] = useState<boolean>(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -123,9 +132,37 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
   }, [fetchLiveModels]);
 
   const decodedTokens = useMemo(() => decodeRepoNameTokens(decoderRepoId), [decoderRepoId]);
+  const repoSummary = useMemo(() => summarizeDecodedRepo(decoderRepoId), [decoderRepoId]);
 
-  const activeTokenInfo =
-    decodedTokens[selectedTokenIndex] ?? decodedTokens[0] ?? null;
+  const safeTokenIdx =
+    decodedTokens.length > 0 ? Math.min(selectedTokenIndex, decodedTokens.length - 1) : 0;
+  const activeTokenInfo = decodedTokens[safeTokenIdx] ?? null;
+
+  const lookupDecoderRepoOnHf = async () => {
+    const target = repoSummary.normalizedId;
+    if (!target || !target.includes('/')) {
+      setHfLookupState({ status: 'not_found' });
+      return;
+    }
+    setHfLookupState({ status: 'loading' });
+    try {
+      const encoded = target
+        .split('/')
+        .map((seg) => encodeURIComponent(seg))
+        .join('/');
+      const res = await fetch(`https://huggingface.co/api/models/${encoded}`, {
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) {
+        setHfLookupState({ status: 'not_found' });
+        return;
+      }
+      const data = (await res.json()) as HfApiModel;
+      setHfLookupState({ status: 'found', data });
+    } catch {
+      setHfLookupState({ status: 'not_found' });
+    }
+  };
 
   const filteredModels = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -198,7 +235,8 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
 
   const selectDecoderRepo = (repoId: string, scrollToTop = false) => {
     setDecoderRepoId(repoId);
-    setSelectedTokenIndex(0);
+    setSelectedTokenIndex(repoId.includes('/') ? 1 : 0);
+    setHfLookupState({ status: 'idle' });
     if (scrollToTop) {
       scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -246,18 +284,18 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
           </div>
         </div>
 
-        {/* Section 1: Interactive Naming Decoder & Abbreviation Guide */}
+        {/* Section 1: Universal Hugging Face Naming Decoder & Abbreviation Guide */}
         <section
-          aria-label="Dekodér zkratek MLX názvů"
+          aria-label="Dekodér názvů a zkratek Hugging Face modelů"
           className="rounded-lg border border-slate-800/90 bg-[#111827]/95 p-5 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-slate-100">
-                Dekodér názvů a zkratek (A4B, it, QAT, DWQ, GGUF, NVFP4)
+                Univerzální dekodér názvů HF modelů (MLX, GGUF, AWQ, FP8, NVFP4, QAT, A4B)
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Klikněte na libovolnou část názvu repozitáře pro vysvětlení.
+                Vložte libovolný název nebo URL z Hugging Face (např. bartowski, unsloth, Qwen, google, mlx-community) a klikněte na libovolnou část.
               </p>
             </div>
 
@@ -275,26 +313,48 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
           <div className="space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2">
               <label htmlFor="custom-repo-decoder" className="text-xs font-mono text-slate-400 shrink-0">
-                Vlastní HF název:
+                HF název nebo URL:
               </label>
               <input
                 id="custom-repo-decoder"
                 type="text"
                 value={decoderRepoId}
                 onChange={(e) => {
-                  setDecoderRepoId(e.target.value);
-                  setSelectedTokenIndex(0);
+                  const val = e.target.value;
+                  setDecoderRepoId(val);
+                  setHfLookupState({ status: 'idle' });
+                  setSelectedTokenIndex(val.includes('/') ? 1 : 0);
                 }}
-                placeholder="např. mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit"
+                placeholder="např. bartowski/Qwen3-30B-A3B-Q4_K_M-GGUF nebo google/gemma-3-27b-it"
                 className="flex-1 min-w-0 px-3 py-1.5 text-xs font-mono bg-[#0B0F17] border border-slate-800 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-500"
               />
+              {repoSummary.normalizedId.includes('/') && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void lookupDecoderRepoOnHf()}
+                    disabled={hfLookupState.status === 'loading'}
+                    className="px-2.5 py-1.5 text-xs font-medium text-slate-200 bg-[#0B0F17] hover:bg-slate-800 border border-slate-700 rounded-md transition-colors whitespace-nowrap disabled:opacity-50"
+                  >
+                    {hfLookupState.status === 'loading' ? 'Ověřuji...' : 'Ověřit na HF'}
+                  </button>
+                  <a
+                    href={`https://huggingface.co/${repoSummary.normalizedId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-sky-200 bg-sky-500/12 hover:bg-sky-500/20 border border-sky-500/40 rounded-md transition-colors whitespace-nowrap"
+                  >
+                    <span>HF Repo</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-slate-500 font-mono mr-1">Ukázky:</span>
               {DECODER_PRESETS.map((preset) => {
-                const short = preset.includes('/') ? preset.split('/').slice(1).join('/') : preset;
-                const active = decoderRepoId === preset;
+                const active = repoSummary.normalizedId === preset;
                 return (
                   <button
                     key={preset}
@@ -306,7 +366,7 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
                         : 'bg-[#0B0F17] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    {short}
+                    {preset}
                   </button>
                 );
               })}
@@ -315,34 +375,40 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
 
           {/* Token Breakdown Strip */}
           <div className="p-4 rounded-lg bg-[#0B0F17] border border-slate-800/90 space-y-3">
-            <div className="flex flex-wrap items-center gap-1.5 font-mono text-sm">
-              <span className="text-slate-500 mr-1">
-                {(decoderRepoId.includes('/') ? decoderRepoId.split('/')[0] : 'mlx-community')} /
-              </span>
-              {decodedTokens.map((part, idx) => {
-                const isSelected = idx === selectedTokenIndex;
-                return (
-                  <React.Fragment key={`${part.raw}-${idx}`}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedTokenIndex(idx)}
-                      className={`px-2 py-1 rounded border transition-colors ${
-                        isSelected
-                          ? 'bg-emerald-500/15 border-emerald-400/70 text-emerald-200 font-semibold'
-                          : 'bg-[#151D2C] border-slate-800 text-slate-200 hover:border-slate-600'
-                      }`}
-                    >
-                      {part.raw}
-                    </button>
-                    {idx < decodedTokens.length - 1 && (
-                      <span aria-hidden="true" className="text-slate-600">
-                        -
-                      </span>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </div>
+            {decodedTokens.length === 0 ? (
+              <div className="text-xs text-slate-400">
+                Zadejte název repozitáře nebo celou Hugging Face adresu výše.
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-1.5 font-mono text-sm">
+                {decodedTokens.map((part, idx) => {
+                  const isSelected = idx === safeTokenIdx;
+                  const nextPart = decodedTokens[idx + 1];
+                  return (
+                    <React.Fragment key={`${part.raw}-${idx}`}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTokenIndex(idx)}
+                        className={`px-2 py-1 rounded border transition-colors ${
+                          isSelected
+                            ? 'bg-emerald-500/15 border-emerald-400/70 text-emerald-200 font-semibold'
+                            : part.isOrg
+                              ? 'bg-[#111827] border-slate-800 text-sky-300 hover:border-slate-600'
+                              : 'bg-[#151D2C] border-slate-800 text-slate-200 hover:border-slate-600'
+                        }`}
+                      >
+                        {part.raw}
+                      </button>
+                      {nextPart && (
+                        <span aria-hidden="true" className="text-slate-500">
+                          {part.isOrg ? '/' : '-'}
+                        </span>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            )}
 
             {activeTokenInfo && (
               <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-baseline gap-2 text-xs">
@@ -352,6 +418,38 @@ export const MlxModelsPage: React.FC<MlxModelsPageProps> = ({
                 <span className="text-slate-200 leading-relaxed">
                   {activeTokenInfo.meaning}
                 </span>
+              </div>
+            )}
+
+            {/* Auto-Detected Format, Params, Memory & Optional Live HF Metadata */}
+            {decodedTokens.length > 0 && (
+              <div className="pt-2 border-t border-slate-800/70 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono tabular-nums text-slate-400">
+                <span className="text-sky-300">{repoSummary.formatLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span>{repoSummary.paramsLabel}</span>
+                {repoSummary.estimatedRamGb !== null && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300">~{repoSummary.estimatedRamGb} GB RAM/VRAM</span>
+                  </>
+                )}
+                <span aria-hidden="true">·</span>
+                <span>Runtime: {repoSummary.runtimeLabel}</span>
+                {hfLookupState.status === 'found' && hfLookupState.data && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300">
+                      HF Hub: {(hfLookupState.data.downloads ?? 0).toLocaleString('cs-CZ')} stažení
+                      {hfLookupState.data.pipeline_tag ? ` (${hfLookupState.data.pipeline_tag})` : ''}
+                    </span>
+                  </>
+                )}
+                {hfLookupState.status === 'not_found' && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-rose-300">Repozitář na veřejném HF Hubu nenalezen</span>
+                  </>
+                )}
               </div>
             )}
           </div>

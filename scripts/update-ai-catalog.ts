@@ -77,14 +77,23 @@ async function researchNewTimelineMilestones(): Promise<number> {
   const latestTitles = timeline.slice(-6).map((t) => `${t.year}: ${t.title}`).join('; ');
   const currentYear = new Date().getUTCFullYear();
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build'
+      }
+    }
+  });
+
   const prompt = [
     `Jsi technický kurátor historie umělé inteligence. Aktuální rok je ${currentYear}.`,
     `Poslední zaznamenané milníky v našem Git-tree grafu jsou: ${latestTitles}.`,
-    `Pomocí Google Search zjisti, zda se od posledních milníků objevil skutečně přelomový, široce ověřený průlom v AI (model, architektura nebo open-weights milník).`,
+    `Pomocí Google Search zjisti, zda se od posledních milníků objevil skutečně přelomový, široce ověřený průlom v AI (model, architektura nebo open-weights milník) se skutečným odkazem na původní článek nebo technickou zprávu.`,
     `Pokud žádný zásadní nový milník nechybí, vrať přesně prázdné JSON pole: []`,
     `Pokud existuje maximálně 1–2 skutečně zásadní nové milníky, vrať JSON pole objektů se strukturou:`,
-    `[{ "id": "snake_case_id", "hash": "7hexchars", "year": "${currentYear}", "era": "2020s", "title": "...", "lane": 0, "branch": "core", "eventType": "commit", "parents": ["agentic_2026"], "category": "...", "authors": "...", "description": "...", "principles": "...", "math": "...", "example": { "title": "...", "summary": "...", "detail": "...", "mathContext": "..." }, "relatedNodeIds": ["llm"] }]`,
+    `[{ "id": "snake_case_id", "hash": "7hexchars", "year": "${currentYear}", "era": "2020s", "title": "...", "lane": 0, "branch": "core", "eventType": "commit", "parents": ["agentic_2026"], "category": "...", "authors": "...", "description": "...", "principles": "...", "math": "...", "example": { "title": "...", "summary": "...", "detail": "...", "mathContext": "..." }, "sources": [{ "title": "Exact paper or technical report title", "authors": "Authors / Lab", "year": "${currentYear}", "kind": "paper", "url": "https://arxiv.org/abs/..." }], "relatedNodeIds": ["llm"] }]`,
+    `Pravidla pro sources: 1 původní článek + 1–2 ověřené podpůrné reference (pouze reálné URL z výsledků Google Search, nikdy nevymýšlej URL). kind je 'paper' | 'study' | 'docs'.`,
     `Platné dvojice lane/branch jsou pouze: (0,"core"), (1,"nlp"), (2,"encoder"), (3,"encdec"), (4,"speech"), (5,"vision"). Odpověz čistým JSON polem bez markdown komentářů.`
   ].join('\n');
 
@@ -95,6 +104,12 @@ async function researchNewTimelineMilestones(): Promise<number> {
       tools: [{ googleSearch: {} }]
     }
   });
+
+  const groundingUrls = new Set(
+    (response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [])
+      .map((chunk) => chunk.web?.uri)
+      .filter((uri): uri is string => typeof uri === 'string' && uri.startsWith('https://'))
+  );
 
   const text = (response.text ?? '').trim();
   const jsonMatch = text.match(/\[[\s\S]*\]/);
@@ -134,6 +149,21 @@ async function researchNewTimelineMilestones(): Promise<number> {
         candidate.branch === 'vision')
     ) {
       const validParents = (candidate.parents ?? []).filter((pid) => existingIds.has(pid));
+      const validSources = Array.isArray(candidate.sources)
+        ? candidate.sources.filter((src) => {
+            if (!src || typeof src.url !== 'string' || !src.url.startsWith('https://')) {
+              return false;
+            }
+            if (groundingUrls.size > 0) {
+              return (
+                groundingUrls.has(src.url) ||
+                src.url.startsWith('https://arxiv.org/abs/') ||
+                src.url.startsWith('https://doi.org/')
+              );
+            }
+            return true;
+          })
+        : [];
       const laneByBranch = {
         core: 0,
         nlp: 1,
@@ -158,6 +188,7 @@ async function researchNewTimelineMilestones(): Promise<number> {
         principles: candidate.principles ?? candidate.description,
         math: candidate.math ?? 'Moderní hluboké učení a Transformer architektura.',
         example: candidate.example,
+        sources: validSources.length > 0 ? validSources : undefined,
         relatedNodeIds:
           Array.isArray(candidate.relatedNodeIds) && candidate.relatedNodeIds.length > 0
             ? candidate.relatedNodeIds
