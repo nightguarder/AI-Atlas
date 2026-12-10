@@ -1,0 +1,36 @@
+name: Preview Branch Build (feat/interactive-layout)
+
+on:
+  push:
+    branches: ['feat/interactive-layout']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Typecheck & build preview bundle
+        run: npm run lint && npm run build
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-ai-preview-dist
+          path: ./dist
+          retention-days: 14

@@ -1,0 +1,6 @@
+{
+  "name": "Sémantické & Historické Plátno AI",
+  "description": "A simple, interactive, git-like map of recent breakthroughs and the history of Artificial Intelligence (AI), made simple.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,52 @@
+name: Weekly AI & MLX Catalog Update Agent
+
+on:
+  schedule:
+    # Každé pondělí v 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  research-and-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Run catalog & AI milestone update agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx tsx scripts/update-ai-catalog.ts
+
+      - name: Verify TypeScript & Vite build after update
+        run: npm run lint && npm run build
+
+      - name: Create Pull Request with updates
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(data): update MLX catalog and AI milestones'
+          title: 'Automatická aktualizace katalogu MLX modelů a historie AI'
+          body: |
+            Tento Pull Request byl automaticky vygenerován týdenním aktualizačním agentem (`scripts/update-ai-catalog.ts`).
+
+            ### Co bylo zkontrolováno a aktualizováno:
+            - Synchronizace stažení a nových populárních repozitářů z `huggingface.co/api/models?author=mlx-community` (Qwen, Llama, DeepSeek, Gemma, Whisper) do `src/data/mlxCatalog.json`.
+            - Pokud je v GitHub Secrets nastaven `GEMINI_API_KEY`, proběhla rešerše nových zásadních AI milníků s ověřením schématu v `src/data/timelineEvents.json`.
+            - Ověřeno pomocí `npm run lint && npm run build`.
+          branch: chore/auto-update-ai-catalog
+          delete-branch: true
+          labels: |
+            automated-update
+            data

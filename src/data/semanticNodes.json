@@ -1,0 +1,369 @@
+{
+  "id": "ai",
+  "label": "Umělá inteligence",
+  "abbr": "AI",
+  "category": "Kořen oboru",
+  "path": "Umělá inteligence",
+  "keyModels": ["Deep Blue", "AlphaGo", "GPT-4o", "Gemini 2.5", "Claude 4"],
+  "description": "Vědecká disciplína zabývající se návrhem a implementací systémů, které vykazují schopnosti inteligentního chování, logického uvažování, vnímání, učení se a adaptace v dynamických prostředích.",
+  "principles": "Historicky se dělí na symbolický proud (expertní reprezentace znalostí a prohledávání stavového prostoru) a subsymbolický proud (statistické strojové učení a hluboké neuronové sítě).",
+  "math": "Formální logika, teorie grafů, stavové prostory, bayesovská teorie rozhodování, optimalizace spojitých i diskrétních funkcí.",
+  "example": {
+    "title": "Deep Blue (IBM, 1997)",
+    "summary": "Historický milník – první porážka úřadujícího šachového mistra světa Garryho Kasparova počítačem v regulérním zápase.",
+    "detail": "Deep Blue byl masivně paralelní systém navržený speciálně pro vyhledávání v šachovém stromu. Jeho inteligence spočívala v hardwarově akcelerovaném generování možných tahů, hlubokém prohledávání a komplexní statické ohodnocovací funkci vyvinuté s šachovými velmistry.",
+    "mathContext": "Algoritmus Minimax doplněný o alfa–beta ořezávání větví. Výpočetní výkon umožňoval prohledat až 200 milionů pozic za sekundu."
+  },
+  "relatedCommitIds": ["turing", "dartmouth", "deepblue", "gpt4o", "agentic_2026"],
+  "children": [
+    {
+      "id": "symbolic",
+      "label": "Symbolická AI & Znalostní grafy",
+      "abbr": "GOFAI / Pravidla",
+      "category": "Tradiční přístupy",
+      "path": "AI -> Symbolická AI",
+      "keyModels": ["MYCIN", "Prolog", "A* Search", "Deep Blue", "Wikidata KG"],
+      "description": "Klasická paradigmata AI postavená na předpokladu, že lidské myšlení lze modelovat jako formální manipulaci se symbolickými strukturami, logickými pravidly a ontologiemi.",
+      "principles": "Znalostní báze (fakta a ontologie) je striktně oddělena od odvozovacího (inferenčního) mechanismu. Všechna pravidla i vztahy jsou explicitně definovány a plně vysvětlitelné.",
+      "math": "Predikátová logika prvního řádu, rezoluční odvozovací princip, dopředné a zpětné řetězení, algoritmy Minimax a A*.",
+      "example": {
+        "title": "MYCIN (Stanford University, 1972)",
+        "summary": "Jeden z nejznámějších expertních systémů určený k identifikaci bakteriálních infekcí a doporučování léčby.",
+        "detail": "MYCIN komunikoval s lékařem pomocí série otázek. Na základě přibližně 450 ručně definovaných diagnostických pravidel IF–THEN navrhl antibiotickou terapii a uměl zpětně zdůvodnit každý krok.",
+        "mathContext": "Práce s neurčitými fakty pomocí empirických faktorů jistoty (Certainty Factors) v intervalu <-1, 1>."
+      },
+      "relatedCommitIds": ["mycin", "ai_winter_1", "deepblue"],
+      "children": []
+    },
+    {
+      "id": "ml",
+      "label": "Strojové učení",
+      "abbr": "ML",
+      "category": "Statistické paradigma",
+      "path": "AI -> Strojové učení",
+      "keyModels": ["SVM", "XGBoost", "LightGBM", "Random Forest", "K-Means"],
+      "description": "Oblast zaměřená na konstrukci algoritmů, které k nalezení řešení problému nevyžadují explicitní pravidla, ale odvozují statistické vzorce a optimalizují své parametry přímo z dat.",
+      "principles": "Definuje se parametrický nebo stromový model f(x, w), ztrátová funkce L měřící odchylku od cíle a optimalizační algoritmus upravující parametry tak, aby se hodnota L minimalizovala.",
+      "math": "Lineární algebra, matematická statistika, konvexní optimalizace, stochastický gradientní sestup (SGD), teorie informace.",
+      "example": {
+        "title": "XGBoost & Tabulková data (Chen & Guestrin, 2016)",
+        "summary": "Gradientně posilované rozhodovací stromy zůstávají dodnes králem strukturovaných tabulkových dat.",
+        "detail": "Zatímco hluboké neuronové sítě dominují textu a obrazu, na firemních tabulkách, financích a medicínských záznamech dosahují stromy (XGBoost, LightGBM, CatBoost) vyšší přesnosti za zlomek výpočetní ceny.",
+        "mathContext": "Aditivní sekvenční skládání mělkých rozhodovacích stromů minimalizující regularizovanou ztrátu druhého řádu (Taylorova aproximace)."
+      },
+      "relatedCommitIds": ["backprop", "svm", "sapi"],
+      "children": [
+        {
+          "id": "supervised",
+          "label": "Učení s učitelem",
+          "abbr": "Supervised",
+          "category": "Metodologie ML",
+          "path": "AI -> ML -> Učení s učitelem",
+          "keyModels": ["SVM", "XGBoost", "Random Forest", "Logistická regrese"],
+          "description": "Základní metoda trénování, při níž má každá trénovací ukázka explicitně přiřazený požadovaný správný výstup (štítky / anotace).",
+          "principles": "Cílem je aproximovat neznámou funkci f: X -> Y ze sady příkladů (x_i, y_i) a zajistit vysokou míru zobecnění (generalizace) pro nová, dosud neviděná data.",
+          "math": "Minimalizace empirického rizika, L1/L2 regularizace, Cross-Entropy loss pro klasifikaci, MSE loss pro regresi, jádrové triky (Kernel Trick).",
+          "example": {
+            "title": "Support Vector Machines (Vapnik, 1995)",
+            "summary": "Klasifikátor, který rozděluje data v prostoru pomocí nadroviny s maximální možnou rezervou.",
+            "detail": "SVM hledá optimální rozhodovací nadrovinu maximalizující vzdálenost (margin) od nejbližších bodů obou tříd (podpůrných vektorů). Pro nelineární data využívá jádrové funkce.",
+            "mathContext": "Kvadratický optimalizační problém řešený pomocí jádrových funkcí (např. RBF kernel) bez explicitní transformace souřadnic."
+          },
+          "relatedCommitIds": ["svm", "alexnet", "whisper"],
+          "children": []
+        },
+        {
+          "id": "unsupervised",
+          "label": "Učení bez učitele",
+          "abbr": "Unsupervised",
+          "category": "Metodologie ML",
+          "path": "AI -> ML -> Učení bez učitele",
+          "keyModels": ["K-Means", "DBSCAN", "PCA", "UMAP", "Autoenkodéry"],
+          "description": "Metoda učení na datech bez lidských anotací, zaměřená na objevování skryté geometrické a statistické struktury dat.",
+          "principles": "Algoritmus seskupuje podobné body do shluků (clustering), redukuje vysokou dimenzionalitu na čitelné reprezentace nebo detekuje anomálie.",
+          "math": "Eukleidovská a kosinová metrika, analýza hlavních komponent (PCA / SVD), UMAP topologická projekce, KL divergence.",
+          "example": {
+            "title": "K-Means & UMAP projekce (1982–2018)",
+            "summary": "Rozdělení n-rozměrných dat do K shluků a jejich vizualizace ve 2D prostoru.",
+            "detail": "K-Means iterativně přiřazuje body nejbližším centroidům a přepočítává jejich středy; moderní UMAP dokáže zachovat globální i lokální strukturu tisícidimenzionálních embeddingů.",
+            "mathContext": "Minimalizace vnitroskupinového součtu čtverců vzdáleností (WCSS) v čase O(I * K * N * D)."
+          },
+          "relatedCommitIds": ["word2vec_hist", "gan_vae"],
+          "children": []
+        },
+        {
+          "id": "reinforcement",
+          "label": "Zpětnovazebné učení",
+          "abbr": "RL / RLHF / GRPO",
+          "category": "Metodologie ML",
+          "path": "AI -> ML -> Zpětnovazebné učení",
+          "keyModels": ["AlphaGo", "AlphaZero", "PPO", "DPO", "GRPO"],
+          "description": "Trénování agentů, kteří se učí optimální strategii prostřednictvím interakce s prostředím a zpětné vazby ve formě odměn a penalizací.",
+          "principles": "Agent provádí akce měnící stav prostředí a maximalizuje očekávaný kumulativní výnos. Dnes pohání jak robotiku, tak zarovnání (RLHF) a uvažování LLM (RLVR).",
+          "math": "Markovovy rozhodovací procesy (MDP), Bellmanovy rovnice, PPO, Direct Preference Optimization (DPO) a Group Relative Policy Optimization (GRPO).",
+          "example": {
+            "title": "AlphaGo & AlphaZero (DeepMind, 2015–2017)",
+            "summary": "Porážka mistra světa ve hře Go následovaná systémem, který se naučil šachy, shogi i Go čistě hrou proti sobě.",
+            "detail": "AlphaGo spojilo stromové prohledávání Monte Carlo s hlubokými sítěmi. AlphaZero poté dokázalo zvládnout tři různé hry od nuly bez jakýchkoli lidských partií.",
+            "mathContext": "Kombinace MCTS s Policy a Value neuronovými sítěmi trénovanými přes self-play."
+          },
+          "relatedCommitIds": ["alphago_hist", "chatgpt_diffusion", "o1_reasoning", "deepseek_r1_open"],
+          "children": []
+        },
+        {
+          "id": "overfitting",
+          "label": "Přetrénování & Generalizace",
+          "abbr": "Overfitting",
+          "category": "Klíčový problém ML",
+          "path": "AI -> ML -> Přetrénování & Generalizace",
+          "keyModels": ["L1 / L2 Regularizace", "Early Stopping", "Dropout", "Cross-Validation", "Bias-Variance"],
+          "description": "Přetrénování (overfitting) nastává, když se model příliš přesně naučí trénovací data včetně náhodného šumu a výjimek, takže na nových, dosud neviděných datech selhává a ztrácí schopnost generalizace.",
+          "principles": "Cílem ML není zapamatovat si historii, ale zobecňovat. Příznakem overfittingu je nízká trénovací chyba (training loss) při současně rostoucí chybě na validačních/testovacích datech. Řešením je rozdělení dat (train/val/test), zjednodušení modelu, regularizace (L1/L2, Dropout) a včasné zastavení tréninku (Early Stopping).",
+          "math": "Total Loss = Loss(Training Data) + lambda * ComplexityPenalty. L2 (Ridge): lambda * sum(w_i^2); L1 (Lasso): lambda * sum(|w_i|). Kompromis Bias–Variance: Error = Bias^2 + Variance + Irreducible Noise.",
+          "example": {
+            "title": "Google ML Crash Course: Overfitting & Generalizace",
+            "summary": "Hledání bodu rovnováhy mezi podučením (underfitting) a přetrénováním (overfitting) pomocí validační křivky.",
+            "detail": "Při tréninku nejdříve klesá trénovací i validační chyba. Od určité epochy začne model memorovat šum trénovací sady – trénovací ztráta dál klesá, ale validační křivka se zlomí a začne stoupat. Právě v tomto bodě zlomu zasahuje Early Stopping.",
+            "mathContext": "Regularizace penalizuje příliš velké váhy |w|, Dropout v každém kroku náhodně vypíná procento neuronů (např. p = 0.5 v AlexNet) a k-fold křížová validace odhaluje skutečnou generalizační chybu."
+          },
+          "referenceUrl": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+          "referenceLabel": "Google ML Crash Course: Overfitting",
+          "relatedCommitIds": ["svm", "alexnet", "resnet"],
+          "children": []
+        },
+        {
+          "id": "dl",
+          "label": "Hluboké učení",
+          "abbr": "DL",
+          "category": "Hluboké neuronové sítě",
+          "path": "AI -> ML -> Hluboké učení",
+          "keyModels": ["Backpropagation", "ResNet", "BatchNorm", "AdamW"],
+          "description": "Podmnožina ML využívající hluboké umělé neuronové sítě s mnoha vrstvami schopné hierarchické extrakce příznaků přímo ze surových dat.",
+          "principles": "Síť se učí reprezentace od jednoduchých hran a fonémů v nižších vrstvách až po abstraktní pojmy a kontext ve vrstvách vyšších bez ruční tvorby příznaků.",
+          "math": "Maticové operace na GPU/TPU, zpětné šíření chyby (řetízkové pravidlo), aktivační funkce (ReLU, GELU, SwiGLU), LayerNorm / RMSNorm, AdamW.",
+          "example": {
+            "title": "ResNet (He et al., 2015)",
+            "summary": "Zavedení reziduálních přemostění (skip connections) umožnilo trénovat sítě se stovkami vrstev.",
+            "detail": "Před ResNetem degradovala přesnost příliš hlubokých sítí kvůli mizejícímu gradientu. Reziduální bloky otevřely cestu k dnešním obřím Transformerům.",
+            "mathContext": "H(x) = F(x) + x zajišťuje přímý tok gradientu napříč vrstvami při zpětné propagaci."
+          },
+          "relatedCommitIds": ["backprop", "alexnet", "resnet"],
+          "children": [
+            {
+              "id": "cnn",
+              "label": "Konvoluční sítě & Vize",
+              "abbr": "CNN / ViT",
+              "category": "Počítačové vidění",
+              "path": "AI -> ML -> DL -> Počítačové vidění",
+              "keyModels": ["AlexNet", "ResNet", "U-Net", "YOLO v1–v11", "SAM / ViT"],
+              "description": "Architektury specializované na digitální obrazy, video a prostorová data – od klasifikace a segmentace až po detekci v reálném čase.",
+              "principles": "Klasické CNN sdílejí konvoluční filtry invariantní vůči posunu; moderní Vision Transformery (ViT) dělí obraz na patche a zpracovávají je pozorností.",
+              "math": "Diskrétní 2D konvoluce, Pooling, IoU / Non-Maximum Suppression, Patch Embedding.",
+              "example": {
+                "title": "YOLO (Redmon et al., 2015)",
+                "summary": "Detekce, lokalizace a klasifikace objektů v obraze v reálném čase během jediného průchodu.",
+                "detail": "YOLO sjednotilo lokalizaci a klasifikaci do jediné regresní sítě nad mřížkou S × S a umožnilo video analýzu rychlostí desítek FPS.",
+                "mathContext": "Multi-part Loss kombinující chybu souřadnic rámečku, confidence score a třídní pravděpodobnosti."
+              },
+              "relatedCommitIds": ["alexnet", "resnet", "yolo_hist"],
+              "children": []
+            },
+            {
+              "id": "rnn",
+              "label": "Sekvenční & Stavové sítě",
+              "abbr": "RNN / LSTM / SSM",
+              "category": "Sekvenční architektury",
+              "path": "AI -> ML -> DL -> Sekvenční sítě",
+              "keyModels": ["LSTM", "GRU", "Seq2Seq / GNMT", "Mamba (SSM)"],
+              "description": "Třída sítí pro časové řady, signály a sekvence s vnitřním stavem (pamětí) včetně moderních lineárních stavových modelů Mamba.",
+              "principles": "RNN/LSTM předávají skrytý stav krok za krokem pomocí hradel; moderní State-Space Modely (Mamba) dosahují lineární složitosti O(N) pro velmi dlouhé sekvence.",
+              "math": "Backpropagation Through Time (BPTT), LSTM hradla (input, forget, output), selektivní stavové rovnice (SSM).",
+              "example": {
+                "title": "LSTM & Google Neural Machine Translation (1997–2016)",
+                "summary": "Hradlové buňky vyřešily mizející gradient a téměř dvě dekády poháněly překladače i diktování.",
+                "detail": "GNMT propojilo hluboké LSTM kodéry a dekodéry s raným mechanismem pozornosti, než je v roce 2017 plně nahradil Transformer.",
+                "mathContext": "Aditivní paměťová buňka c_t řízená sigmoidovými hradly zachovává dlouhodobý kontext."
+              },
+              "relatedCommitIds": ["lstm", "siri"],
+              "children": []
+            },
+            {
+              "id": "word2vec",
+              "label": "Embeddingy, Tokenizace & RAG",
+              "abbr": "Embeddings / RAG",
+              "category": "NLP & Vektorové vyhledávání",
+              "path": "AI -> ML -> DL -> Embeddingy & RAG",
+              "keyModels": ["Word2Vec", "BPE / SentencePiece", "BGE-M3", "Qwen3-Embedding", "RAG"],
+              "description": "Převod slov, vět i obrázků do hustých vektorů (embeddings), kde geometrická blízkost vyjadřuje podobnost významu, a jejich napojení na vektorové databáze (RAG).",
+              "principles": "Text se rozdělí subword tokenizací (BPE) a mapuje do vektorového prostoru. V architektuře RAG (Retrieval-Augmented Generation) se dotaz porovná kosinovou podobností s externí znalostní bází před generováním odpovědi.",
+              "math": "Skip-gram & Negative Sampling, kosinová podobnost cos(u, v), HNSW indexování ve vektorových databázích.",
+              "example": {
+                "title": "Word2Vec (Mikolov et al., 2013) -> Moderní RAG",
+                "summary": "Od vektorové algebry slov ('král - muž + žena ≈ královna') po propojení LLM s firemními dokumenty.",
+                "detail": "Tomáš Mikolov ukázal, že sémantiku lze vyjádřit geometrií. Dnes embeddingy omezují halucinace LLM pomocí přesného vyhledávání faktů v reálném čase.",
+                "mathContext": "Optimalizace skalárního součinu vektorů v dimenzi d = 300 až 4096 a vyhledávání k-nejbližších sousedů (ANN)."
+              },
+              "relatedCommitIds": ["bow_2000", "word2vec_hist"],
+              "children": []
+            },
+            {
+              "id": "gen_ai",
+              "label": "Generativní AI",
+              "abbr": "GenAI",
+              "category": "Generativní modely",
+              "path": "AI -> ML -> DL -> Generativní AI",
+              "keyModels": ["VAE", "StyleGAN", "Flux", "Whisper", "Transformer", "LLM"],
+              "description": "Oblast AI zaměřená na syntézu nových dat (textu, kódu, obrázků, řeči, hudby a videa), která zachovávají statistickou a sémantickou strukturu reálného světa.",
+              "principles": "Na rozdíl od diskriminativních modelů (klasifikátorů) se generativní model učí rozdělení pravděpodobnosti p(x) nebo p(x|podmínka) a vzorkuje z něj nový obsah.",
+              "math": "Autoregresivní faktorizace, Variační autokodéry (VAE), GAN minimax hra, Difúzní procesy & Flow Matching.",
+              "example": {
+                "title": "Vzestup generativních architektur (2014–2026)",
+                "summary": "Od prvních rozmazaných GAN obličejů po produkční generování kódu, fotorealistických scén a videa.",
+                "detail": "Konvergence Transformerů a difúzních modelů umožnila řízenou syntézu obsahu na základě přirozeného jazyka.",
+                "mathContext": "ELBO vázaná optimalizace (VAE), Bayesovské odšumování a Cross-Entropy nad tokeny."
+              },
+              "relatedCommitIds": ["gan_vae", "stylegan_2018", "chatgpt_diffusion"],
+              "children": [
+                {
+                  "id": "diffusion_vision",
+                  "label": "Difúzní modely & Generativní video",
+                  "abbr": "Diffusion / DiT",
+                  "category": "Vizuální generování",
+                  "path": "AI -> ML -> DL -> GenAI -> Difúze & Video",
+                  "keyModels": ["Stable Diffusion", "Flux.1", "Midjourney", "Sora", "Google Veo"],
+                  "description": "Modely tvořící obrazy a video postupným odstraňováním náhodného šumu v komprimovaném latentním prostoru.",
+                  "principles": "Během tréninku se obraz postupně zašumuje; síť (U-Net nebo Diffusion Transformer DiT) se učí tento proces obrátit pod vedením textového promptu.",
+                  "math": "Stochastické diferenciální rovnice (DDPM), Latent Diffusion, Flow Matching, 3D časoprostorový attention.",
+                  "example": {
+                    "title": "Stable Diffusion (2022) & Google Veo (2025)",
+                    "summary": "Od statických ilustrací po fyzikálně konzistentní HD video se zvukem.",
+                    "detail": "Přechod z konvolučních U-Netů na škálovatelné Diffusion Transformery (DiT) a Flow Matching přinesl věrnou fyziku světla, pohybu i typografie.",
+                    "mathContext": "Predikce šumu nebo vektorového pole rychlosti (Velocity Prediction) v latentním prostoru VAE."
+                  },
+                  "relatedCommitIds": ["gan_vae", "stylegan_2018", "chatgpt_diffusion", "veo_video"],
+                  "children": []
+                },
+                {
+                  "id": "audio_ai",
+                  "label": "Řečové modely (STT / TTS)",
+                  "abbr": "Audio AI",
+                  "category": "Zpracování hlasu",
+                  "path": "AI -> ML -> DL -> GenAI -> Řeč & Audio",
+                  "keyModels": ["DARPA Harpy", "SAPI", "WaveNet", "Whisper v3", "Kokoro / ElevenLabs"],
+                  "description": "Technologie pro automatické rozpoznávání mluvené řeči (STT/ASR), přirozenou syntézu hlasu (TTS) a přímý hlasový dialog v reálném čase.",
+                  "principles": "Moderní STT modely (Whisper) převádějí log-mel spektrogram na text pomocí Transformeru; TTS a nativní audio modely generují akustické tokeny s emocí a intonací.",
+                  "math": "Log-mel spektrogramy, kauzální dilatované konvoluce (WaveNet), CTC / Encoder-Decoder Attention, audio kodeky (EnCodec / Mimi).",
+                  "example": {
+                    "title": "WaveNet (2016) & OpenAI Whisper (2022)",
+                    "summary": "Přechod od robotického lepení slabik k nerozeznatelné lidské intonaci a přesnému přepisu v šumu.",
+                    "detail": "Whisper trénovaný na 680 000 hodinách audia nastavil otevřený standard pro desítky jazyků včetně češtiny; dnes běží i lokálně přes MLX.",
+                    "mathContext": "80kanálový log-mel spektrogram nad 30s okny + víceúlohový Transformer dekodér."
+                  },
+                  "relatedCommitIds": ["darpa_sur", "sapi", "siri", "wavenet", "whisper"],
+                  "children": []
+                },
+                {
+                  "id": "transformer",
+                  "label": "Architektura Transformer & MoE",
+                  "abbr": "Transformer / MoE",
+                  "category": "Průlomový engine",
+                  "path": "AI -> ML -> DL -> GenAI -> Transformer",
+                  "keyModels": ["BERT", "T5", "GPT", "Mixtral", "FlashAttention", "GQA"],
+                  "description": "Přelomová architektura nahrazující rekurentní smyčky paralelním mechanismem self-attention a u moderních velkých modelů doplněná o řídké vrstvy Mixture-of-Experts (MoE).",
+                  "principles": "Každý token v kontextu přímo komunikuje se všemi ostatními přes matice Q, K, V. V MoE variantách směrovač (Router) pro každý token aktivuje jen zlomek expertů (např. A3B nebo A4B z 30B celkem).",
+                  "math": "Attention(Q,K,V) = Softmax(QK^T / sqrt(d_k))V, RoPE poziční kódování, Grouped-Query Attention (GQA), Top-k MoE směrování.",
+                  "example": {
+                    "title": "Attention Is All You Need (Vaswani et al., 2017)",
+                    "summary": "Základní architektonický kámen moderní AI – od BERTu po multimodální MoE modely.",
+                    "detail": "Paralelní výpočet nad tisíci GPU odstranil úzké hrdlo LSTM. Optimalizace jako FlashAttention a KV-Cache umožnily kontextová okna přes milion tokenů.",
+                    "mathContext": "Čtvercová složitost pozornosti O(n^2) výrazně zrychlená hardwarově uvědomělým dělením paměti SRAM (FlashAttention)."
+                  },
+                  "relatedCommitIds": ["transformer_hist", "bert_2018", "roberta_distilbert_2019", "t5_2019", "switch_2021", "flan_t5_2022", "whisper"],
+                  "children": [
+                    {
+                      "id": "llm",
+                      "label": "Velké jazykové modely",
+                      "abbr": "LLM",
+                      "category": "Jazykové modely",
+                      "path": "AI -> ML -> DL -> GenAI -> Transformer -> LLM",
+                      "keyModels": ["GPT-3 / GPT-4", "Claude 3.5 / 4", "Gemini 2.5", "Llama 4", "Qwen3", "Gemma 3"],
+                      "description": "Rozsáhlé autoregresivní modely trénované na bilionech tokenů pro porozumění jazyku, psaní kódu, sumarizaci a strukturované uvažování.",
+                      "principles": "Životní cyklus má 3 fáze: 1. Pre-training (predikce dalšího tokenu), 2. Supervised Fine-Tuning (SFT / 'it' pro instrukce a dialog), 3. Alignment (RLHF / DPO) pro bezpečnost a užitečnost.",
+                      "math": "Autoregresivní generování nad slovníkem 32k–256k tokenů, Cross-Entropy ztráta, Scaling Laws (Chinchilla optimum).",
+                      "example": {
+                        "title": "GPT-3 (2020) -> ChatGPT (2022) -> Frontier LLMs",
+                        "summary": "Emergentní schopnosti a rozhraní přirozeného jazyka jako univerzální vrstva práce s informacemi.",
+                        "detail": "Škálování parametrů a dat doplněné o RLHF změnilo statistický generátor textu v univerzálního asistenta pro vývojáře i analytiky.",
+                        "mathContext": "Decoder-only Transformer s RMSNorm, SwiGLU aktivací a KV-Cache pro rychlé generování token za tokenem."
+                      },
+                      "relatedCommitIds": ["gpt1_2018", "gpt2_2019", "gpt3_hist", "chatgpt_diffusion", "llama_llamacpp"],
+                      "children": [
+                        {
+                          "id": "open_weights",
+                          "label": "Otevřené váhy & Kvantizační formáty",
+                          "abbr": "MLX / GGUF / NVFP4",
+                          "category": "Lokální & Open-Weights AI",
+                          "path": "AI -> ML -> DL -> GenAI -> Transformer -> LLM -> Open Weights",
+                          "keyModels": ["mlx-community", "llama.cpp (GGUF)", "NVFP4 / MXFP4", "Safetensors", "LoRA / QLoRA"],
+                          "description": "Modely s veřejně dostupnými váhami na Hugging Face a technologie komprese (kvantizace), které umožňují spouštět špičkovou AI lokálně na Macích, PC i vlastních serverech.",
+                          "principles": "Váhy uložené v 16-bitu (bf16) se komprimují do 4–8 bitů buď po tréninku (PTQ, GGUF Q4_K_M, DWQ), nebo už během něj (QAT). Hardware diktuje formát: Apple MLX pro Unified Memory, GGUF pro llama.cpp (CPU/GPU), NVFP4 pro NVIDIA Blackwell.",
+                          "math": "Afinní skupinová kvantizace (MLX), smíšené k-kvanty (GGUF Q4_K_M), E2M1 float s FP8 škálou (NVFP4), nízkoúrovňové adaptéry LoRA (W + BA).",
+                          "example": {
+                            "title": "llama.cpp (GGUF, 2023) & Apple MLX (mlx-community)",
+                            "summary": "Demokratizace lokální AI – běh 30B–70B modelů mimo datacentra na osobních počítačích.",
+                            "detail": "Georgi Gerganov ukázal v llama.cpp, že LLM lze spouštět na běžném hardwaru; Apple MLX pak naplno využil sjednocenou paměť čipů M1–M5.",
+                            "mathContext": "Snížení paměťové náročnosti ~4× (např. z ~60 GB v bf16 na ~16–18 GB ve 4-bitu) při zachování 95–99 % přesnosti (QAT / DWQ)."
+                          },
+                          "relatedCommitIds": ["llama_llamacpp", "deepseek_r1_open"],
+                          "children": []
+                        },
+                        {
+                          "id": "reasoning",
+                          "label": "Uvažující modely",
+                          "abbr": "Reasoning / System 2",
+                          "category": "Inference-Time Scaling",
+                          "path": "AI -> ML -> DL -> GenAI -> Transformer -> LLM -> Reasoning",
+                          "keyModels": ["OpenAI o1 / o3", "DeepSeek-R1", "Qwen3 Thinking", "Claude 3.7+ Thinking"],
+                          "description": "Modely trénované pomocí zpětnovazebného učení (RL) k systematickému vnitřnímu uvažování, ověřování hypotéz a samoopravám (Chain-of-Thought) před finální odpovědí.",
+                          "principles": "Místo okamžité intuitivní odpovědi (System 1) věnuje model dodatečný výpočetní čas při inferenci generování myšlenkových kroků, což dramaticky zlepšuje matematiku, logiku a kód.",
+                          "math": "Reinforcement Learning s ověřitelnými odměnami (RLVR), algoritmus GRPO, Test-Time Compute Scaling.",
+                          "example": {
+                            "title": "OpenAI o1 (2024) & DeepSeek-R1 (2025)",
+                            "summary": "Zásadní posun od pouhého zvětšování trénovacích clusterů ke škálování času na přemýšlení.",
+                            "detail": "Model o1 prorazil v matematických olympiádách; otevřený DeepSeek-R1 v lednu 2025 dokázal, že čisté RL naučí uvažování i bez obřího rozpočtu.",
+                            "mathContext": "Optimalizace politiky bez oddělené critic sítě (GRPO) nad ověřitelnými úlohami z matematiky a unit testů."
+                          },
+                          "relatedCommitIds": ["o1_reasoning", "deepseek_r1_open"],
+                          "children": []
+                        },
+                        {
+                          "id": "multimodal_agents",
+                          "label": "Multimodální & Agentní AI",
+                          "abbr": "Omni & Agents",
+                          "category": "Autonomní systémy 2024–2026",
+                          "path": "AI -> ML -> DL -> GenAI -> Transformer -> LLM -> Agents",
+                          "keyModels": ["GPT-4o / GPT-5", "Gemini 2.5+", "Claude 4", "MCP Protocol", "Computer Use"],
+                          "description": "Sjednocené systémy nativně zpracovávající text, obraz, zvuk i video a schopné samostatně plánovat, volat nástroje (MCP), spouštět testy a spravovat celé softwarové projekty.",
+                          "principles": "Všechny smyslové modality sdílejí společný latentní prostor. Agent pracuje v uzavřené smyčce: plán -> akce (nástroj / shell / prohlížeč) -> pozorování výsledku -> oprava.",
+                          "math": "End-to-end multimodální tokenizace, vícekrokové agentní RL v reálném prostředí nástrojů (SWE-bench).",
+                          "example": {
+                            "title": "GPT-4o, Gemini 2.5, Claude 4 & MCP éra (2024–2026)",
+                            "summary": "Přechod od izolovaného chatovacího okna k autonomním vývojářským a výzkumným agentům.",
+                            "detail": "Standardizace protokolu MCP (Model Context Protocol) umožnila bezpečné napojení modelů na databáze, repozitáře a CI/CD automatizaci.",
+                            "mathContext": "Spojení dlouhého kontextu (1M+ tokenů), inference-time uvažování a deterministické verifikace nástroji."
+                          },
+                          "relatedCommitIds": ["gpt4o", "veo_video", "agentic_2026"],
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
